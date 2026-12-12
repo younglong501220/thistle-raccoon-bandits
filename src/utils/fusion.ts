@@ -17,23 +17,23 @@ export function evaluateFusion(itemA: StomachBubble, itemB: StomachBubble): Fusi
     return {
       canFuse: false,
       name: '秘寶寶箱不可融合',
-      description: '大寶箱與小寶箱是關卡珍貴道具，無法在胃袋中融化。',
+      description: '大寶箱與小寶箱是關卡珍貴道具，無法在背包中融化。',
     };
   }
 
-  // Food + Food => Maxim Tomato (🍅)
-  const isFoodA = itemA.itemType === 'FoodCherry' || itemA.itemType === 'FoodCake' || itemA.itemType === 'MaximTomato';
-  const isFoodB = itemB.itemType === 'FoodCherry' || itemB.itemType === 'FoodCake' || itemB.itemType === 'MaximTomato';
+  // Food + Food => Honey Pear (🍐)
+  const isFoodA = itemA.itemType === 'FoodCherry' || itemA.itemType === 'FoodCake' || itemA.itemType === 'HoneyPear';
+  const isFoodB = itemB.itemType === 'FoodCherry' || itemB.itemType === 'FoodCake' || itemB.itemType === 'HoneyPear';
   if (isFoodA && isFoodB) {
     return {
       canFuse: true,
-      name: '全滿全餐番茄 (Maxim Tomato)',
-      description: '兩個美食氣泡融合成最高級夢幻番茄，吃下後瞬間 100% 生命全滿！',
+      name: '極品蜂蜜梨 (Honey Pear)',
+      description: '兩個美食氣泡融合成最高級蜂蜜梨，吃下後瞬間 100% 生命全滿！',
       resultBubble: {
         id: `bubble-${Date.now()}-${Math.random()}`,
-        itemType: 'MaximTomato',
-        title: '全滿番茄',
-        icon: '🍅',
+        itemType: 'HoneyPear',
+        title: '蜂蜜梨',
+        icon: '🍐',
         color: '#EF4444',
         accentColor: '#DC2626',
         description: '恢復 100% 全部生命值！',
@@ -182,7 +182,7 @@ export function createBubbleFromItem(itemType: ItemType): StomachBubble {
       icon: '👑📦',
       color: '#F59E0B',
       accentColor: '#D97706',
-      description: '怪盜松鼠旅團夢寐以求的關卡大寶箱！通關後可解鎖能力秘卷或蛋糕碎片！',
+      description: '浣熊盜賊團夢寐以求的關卡大寶箱！通關後可解鎖能力秘卷或蛋糕碎片！',
       isSpecialChest: true,
     };
   }
@@ -226,15 +226,15 @@ export function createBubbleFromItem(itemType: ItemType): StomachBubble {
     };
   }
 
-  if (itemType === 'MaximTomato') {
+  if (itemType === 'HoneyPear') {
     return {
       id: `bubble-${Date.now()}-${Math.random()}`,
-      itemType: 'MaximTomato',
-      title: '全滿番茄',
-      icon: '🍅',
+      itemType: 'HoneyPear',
+      title: '蜂蜜梨',
+      icon: '🍐',
       color: '#EF4444',
       accentColor: '#DC2626',
-      description: '帶有 M 標誌的神奇番茄，點擊直接恢復 100% 生命！',
+      description: '金黃飽滿的蜂蜜梨，點擊直接恢復 100% 生命！',
       healAmount: 100,
     };
   }

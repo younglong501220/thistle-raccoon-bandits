@@ -63,13 +63,13 @@ function buildStage1(): StageData {
       facing: 1,
       color: '#F43F5E',
     },
-    // Sword Knight (Sir Kibble)
+    // Boomer Beetle
     {
       id: 'enemy-sword-1',
       type: 'enemy',
-      subType: 'SirKibble',
+      subType: 'BoomerBeetle',
       ability: 'Sword',
-      name: '劍士騎士',
+      name: '迴旋甲蟲',
       x: 460,
       y: 300,
       w: 32,
@@ -83,12 +83,12 @@ function buildStage1(): StageData {
       state: 'patrol',
       aiTimer: 0,
     },
-    // Waddle Dee
+    // Acorn Sprout
     {
       id: 'enemy-dee-1',
       type: 'enemy',
-      subType: 'WaddleDee',
-      name: '瓦豆魯迪',
+      subType: 'AcornSprout',
+      name: '橡果芽',
       x: 700,
       y: 364,
       w: 28,
@@ -106,9 +106,9 @@ function buildStage1(): StageData {
     {
       id: 'enemy-fire-1',
       type: 'enemy',
-      subType: 'HotHead',
+      subType: 'CinderPup',
       ability: 'Fire',
-      name: '烈火獸',
+      name: '炭火小狗',
       x: 780,
       y: 360,
       w: 32,
@@ -122,13 +122,13 @@ function buildStage1(): StageData {
       state: 'patrol',
       aiTimer: 0,
     },
-    // Bomb Tosser (Poppy Bros)
+    // Bomb Bunny
     {
       id: 'enemy-bomb-1',
       type: 'enemy',
-      subType: 'PoppyBros',
+      subType: 'BombBunny',
       ability: 'Bomb',
-      name: '炸彈小丑',
+      name: '炸彈兔',
       x: 1040,
       y: 360,
       w: 30,
@@ -197,9 +197,9 @@ function buildStage1(): StageData {
     {
       id: 'enemy-sword-2',
       type: 'enemy',
-      subType: 'SirKibble',
+      subType: 'BoomerBeetle',
       ability: 'Sword',
-      name: '劍士騎士',
+      name: '迴旋甲蟲',
       x: 1820,
       y: 360,
       w: 32,
@@ -217,7 +217,7 @@ function buildStage1(): StageData {
     {
       id: 'burrow-1',
       type: 'hazard',
-      name: '怪盜地洞秘密基地',
+      name: '盜賊地洞秘密基地',
       x: 2180,
       y: 350,
       w: 48,
@@ -284,13 +284,13 @@ function buildStage2(): StageData {
   ];
 
   const entities: Entity[] = [
-    // Ice Snowman (Chilly)
+    // Frost Penguin
     {
       id: 'enemy-ice-1',
       type: 'enemy',
-      subType: 'Chilly',
+      subType: 'FrostPenguin',
       ability: 'Ice',
-      name: '雪人奇利',
+      name: '霜企鵝',
       x: 320,
       y: 360,
       w: 32,
@@ -304,13 +304,13 @@ function buildStage2(): StageData {
       state: 'patrol',
       aiTimer: 0,
     },
-    // Sparky (Electric)
+    // Volt Slug (electric)
     {
       id: 'enemy-spark-1',
       type: 'enemy',
-      subType: 'Sparky',
+      subType: 'VoltSlug',
       ability: 'Spark',
-      name: '火花精靈',
+      name: '電光蛞蝓',
       x: 520,
       y: 290,
       w: 28,
@@ -328,9 +328,9 @@ function buildStage2(): StageData {
     {
       id: 'enemy-sword-3',
       type: 'enemy',
-      subType: 'SirKibble',
+      subType: 'BoomerBeetle',
       ability: 'Sword',
-      name: '劍士騎士',
+      name: '迴旋甲蟲',
       x: 720,
       y: 220,
       w: 32,
@@ -434,7 +434,7 @@ function buildStage2(): StageData {
     {
       id: 'burrow-2',
       type: 'hazard',
-      name: '怪盜地洞秘密基地',
+      name: '盜賊地洞秘密基地',
       x: 2360,
       y: 350,
       w: 48,
@@ -496,9 +496,9 @@ function buildStage3(): StageData {
     {
       id: 'enemy-sword-boss-1',
       type: 'enemy',
-      subType: 'SirKibble',
+      subType: 'BoomerBeetle',
       ability: 'Sword',
-      name: '親衛劍士',
+      name: '親衛甲蟲',
       x: 480,
       y: 240,
       w: 32,
@@ -516,9 +516,9 @@ function buildStage3(): StageData {
     {
       id: 'enemy-fire-boss-1',
       type: 'enemy',
-      subType: 'HotHead',
+      subType: 'CinderPup',
       ability: 'Fire',
-      name: '親衛炎獅',
+      name: '親衛炭火犬',
       x: 740,
       y: 180,
       w: 32,
@@ -532,11 +532,11 @@ function buildStage3(): StageData {
       state: 'patrol',
       aiTimer: 0,
     },
-    // Sparky
+    // Volt Slug
     {
       id: 'enemy-spark-boss-1',
       type: 'enemy',
-      subType: 'Sparky',
+      subType: 'VoltSlug',
       ability: 'Spark',
       name: '雷光機巧',
       x: 1020,
@@ -552,12 +552,12 @@ function buildStage3(): StageData {
       state: 'patrol',
       aiTimer: 0,
     },
-    // Maxim Tomato before boss!
+    // Honey pear before boss!
     {
       id: 'food-tomato-boss',
       type: 'item',
-      itemType: 'MaximTomato',
-      name: '全滿番茄',
+      itemType: 'HoneyPear',
+      name: '蜂蜜梨',
       x: 1320,
       y: 360,
       w: 28,
@@ -569,12 +569,12 @@ function buildStage3(): StageData {
       facing: 1,
       color: '#EF4444',
     },
-    // Boss: Baron Squeak (多洛奇首領男爵)
+    // Boss: Baron Masko (raccoon bandit chief)
     {
       id: 'boss-baron-squeak',
       type: 'boss',
-      subType: 'BaronSqueak',
-      name: '怪盜首領·男爵 (Baron Squeak)',
+      subType: 'BaronMasko',
+      name: '盜賊首領·面具男爵 (Baron Masko)',
       x: 1960,
       y: 260,
       w: 48,
@@ -627,7 +627,7 @@ function buildStage3(): StageData {
   return {
     config: {
       id: 3,
-      title: '第三關：怪盜飛空要塞',
+      title: '第三關：盜賊飛空要塞',
       subtitle: 'Rogues Flying Fortress',
       theme: 'fortress',
       width: 2800,
@@ -639,7 +639,7 @@ function buildStage3(): StageData {
       chestReward: {
         type: 'cake',
         title: '究極草莓千層酥 🍰👑',
-        description: '奪回了被怪盜團首領竊走的夢幻草莓千層酥！波波享受最幸福的下午茶時光！',
+        description: '奪回了被盜賊團首領竊走的夢幻草莓千層酥！刺刺享受最幸福的下午茶時光！',
       },
     },
     entities,

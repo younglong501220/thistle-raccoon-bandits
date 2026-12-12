@@ -27,7 +27,7 @@ export const Header: React.FC<HeaderProps> = ({
         className="text-base sm:text-lg font-extrabold tracking-tight text-white hover:text-pink-400 transition-colors flex items-center gap-1.5 cursor-pointer"
       >
         <span className="text-xl">🌸</span>
-        <span>星之卡比 參上！怪盜團</span>
+        <span>刺刺騎士：浣熊盜賊團</span>
       </button>
 
       {/* Zone 2: 4-6 clean text navigation links */}

@@ -1,5 +1,5 @@
 /**
- * Web Audio API synthesizer for Kirby: Squeak Squad sound effects and BGM
+ * Web Audio API synthesizer for Thistle & the Raccoon Bandits (original music)
  */
 
 class SoundController {
@@ -484,7 +484,7 @@ class SoundController {
       let bpm = 135;
 
       if (track === 'stage1') {
-        // Happy Kirby Green Greens feel
+        // Happy meadow feel (original melody)
         // C4, E4, G4, A4, G4, E4, D4, C4...
         notes = [261.63, 329.63, 392.0, 440.0, 392.0, 329.63, 293.66, 261.63, 329.63, 392.0, 523.25, 392.0, 329.63, 293.66, 261.63, 329.63];
         bpm = 140;
@@ -493,7 +493,7 @@ class SoundController {
         notes = [329.63, 392.0, 493.88, 440.0, 392.0, 329.63, 293.66, 329.63, 440.0, 523.25, 659.25, 587.33, 493.88, 440.0, 392.0, 440.0];
         bpm = 120;
       } else if (track === 'heist') {
-        // Energetic jazz chase for Squeak Squad!
+        // Energetic chase theme
         notes = [440.0, 523.25, 587.33, 622.25, 659.25, 587.33, 523.25, 440.0, 415.3, 440.0, 493.88, 523.25, 587.33, 659.25, 783.99, 659.25];
         bpm = 175;
       } else {

@@ -21,7 +21,7 @@ export const StageSelectScreen: React.FC<StageSelectScreenProps> = ({
       <div className="mb-6 text-center sm:text-left">
         <h2 className="text-2xl sm:text-3xl font-black text-white">選擇冒險關卡</h2>
         <p className="text-xs sm:text-sm text-slate-400 mt-1">
-          探索三大主題關卡，解開屬性謎題，擊退怪盜旅團奪回所有失落的秘寶！
+          探索三大主題關卡，解開屬性謎題，擊退盜賊旅團奪回所有失落的秘寶！
         </p>
       </div>
 
@@ -66,7 +66,7 @@ export const StageSelectScreen: React.FC<StageSelectScreenProps> = ({
                   <div className="text-[11px] text-slate-400">
                     {stg.id === 1 && '💡 提示：使用火焰或烈焰劍燒毀阻擋寶箱的枯木藤蔓！'}
                     {stg.id === 2 && '💡 提示：用寒冰凍結深水池當作橋樑，用雷霆激活電極開關！'}
-                    {stg.id === 3 && '💡 提示：直面怪盜首領男爵，奪回被偷走的究極草莓千層酥！'}
+                    {stg.id === 3 && '💡 提示：直面盜賊首領男爵，奪回被偷走的究極草莓千層酥！'}
                   </div>
                 </div>
               </div>

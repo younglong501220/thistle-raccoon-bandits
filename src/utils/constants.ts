@@ -3,13 +3,13 @@ import { AbilityDetails, AbilityType, ItemType, StageConfig } from '../types/gam
 export const ABILITIES: Record<AbilityType, AbilityDetails> = {
   Normal: {
     id: 'Normal',
-    name: '無能力 (波波)',
+    name: '無能力 (刺刺)',
     nameEn: 'Normal',
     color: '#F472B6', // pink-400
     accentColor: '#EC4899',
     icon: '🌸',
     description: '圓滾滾的棉花糖生物。可以吸入敵人、吐出星彈、鼓氣飛行與滑行踢擊。',
-    moves: ['【吸入】長按 J', '【星彈】含住時按 J', '【吞入胃袋】按 S 或 下鍵', '【滑踢】下 + J', '【飛行】空中連按 W/跳躍'],
+    moves: ['【吸入】長按 J', '【星彈】含住時按 J', '【吞入背包】按 S 或 下鍵', '【滑踢】下 + J', '【飛行】空中連按 W/跳躍'],
   },
   Sword: {
     id: 'Sword',
@@ -68,7 +68,7 @@ export const ABILITIES: Record<AbilityType, AbilityDetails> = {
     color: '#F97316', // orange-500
     accentColor: '#EA580C',
     icon: '🔥⚔️',
-    description: '【胃袋融合技】火焰與劍士結合的霸道雙屬性！劍刃燃燒超高溫烈焰，斬擊帶有火柱！',
+    description: '【背包融合技】火焰與劍士結合的霸道雙屬性！劍刃燃燒超高溫烈焰，斬擊帶有火柱！',
     moves: ['【烈焰斬】每次揮劍引發劇烈火浪', '【烈焰迴旋斬】衝刺 J 形成環形火風暴', '【同時具備】斬擊斷木、點燃導火線、超高範圍傷害'],
     isFused: true,
   },
@@ -79,7 +79,7 @@ export const ABILITIES: Record<AbilityType, AbilityDetails> = {
     color: '#06B6D4', // cyan-500
     accentColor: '#0891B2',
     icon: '❄️⚔️',
-    description: '【胃袋融合技】寒冰與劍士結合的極寒兵刃！劍光所過之處盡皆冰封，能揮出冰晶月牙。',
+    description: '【背包融合技】寒冰與劍士結合的極寒兵刃！劍光所過之處盡皆冰封，能揮出冰晶月牙。',
     moves: ['【極霜月牙】揮劍釋放飛行冰霜劍氣', '【冰霜衝刺斬】衝刺 J 劃破空氣凍結沿途所有敵人', '【立即凍水】劍擊落水可直接凝結大面積冰台'],
     isFused: true,
   },
@@ -90,7 +90,7 @@ export const ABILITIES: Record<AbilityType, AbilityDetails> = {
     color: '#FACC15', // yellow-400
     accentColor: '#EAB308',
     icon: '⚡⚔️',
-    description: '【胃袋融合技】電擊與劍士結合的閃電神劍！劍尖激盪十萬伏特電弧，可引導連鎖閃電！',
+    description: '【背包融合技】電擊與劍士結合的閃電神劍！劍尖激盪十萬伏特電弧，可引導連鎖閃電！',
     moves: ['【雷霆連斬】揮劍附帶連鎖電弧打擊全體敵人', '【雷光突刺】衝刺 J 疾風電光穿透障礙', '【遠距通電】劍氣可遠程啟動電極開關'],
     isFused: true,
   },
@@ -101,7 +101,7 @@ export const ABILITIES: Record<AbilityType, AbilityDetails> = {
     color: '#EF4444',
     accentColor: '#B91C1C',
     icon: '🔥💣',
-    description: '【胃袋融合技】火焰與炸彈融合。爆炸時爆發漫天流火，在地面留下持續燃燒的火海！',
+    description: '【背包融合技】火焰與炸彈融合。爆炸時爆發漫天流火，在地面留下持續燃燒的火海！',
     moves: ['【燃燒爆彈】投擲高威力凝固汽油彈', '【地面火海】爆炸後在地面燃燒數秒，重創敵人'],
     isFused: true,
   },
@@ -112,7 +112,7 @@ export const ABILITIES: Record<AbilityType, AbilityDetails> = {
     color: '#38BDF8',
     accentColor: '#0369A1',
     icon: '❄️💣',
-    description: '【胃袋融合技】寒冰與炸彈融合。爆炸釋放急速低溫衝擊波，大範圍瞬間冰封所有雜兵！',
+    description: '【背包融合技】寒冰與炸彈融合。爆炸釋放急速低溫衝擊波，大範圍瞬間冰封所有雜兵！',
     moves: ['【急凍炸彈】投擲霜凍手榴彈', '【極低溫領域】半徑內所有敵人全部瞬間凝結為冰塊！'],
     isFused: true,
   },
@@ -124,7 +124,7 @@ export const ABILITIES: Record<AbilityType, AbilityDetails> = {
     accentColor: '#EAB308',
     icon: '🌟',
     description: '由兩顆氣泡或星星強力融合誕生的超能星！使用可引發全螢幕流星震撼打擊！',
-    moves: ['【全螢幕流星】點擊胃袋氣泡，瞬間擊退並秒殺全場雜兵與盜賊！'],
+    moves: ['【全螢幕流星】點擊背包氣泡，瞬間擊退並秒殺全場雜兵與盜賊！'],
     isFused: true,
   },
 };
@@ -168,7 +168,7 @@ export const STAGES: StageConfig[] = [
   },
   {
     id: 3,
-    title: '第三關：怪盜飛空要塞',
+    title: '第三關：盜賊飛空要塞',
     subtitle: 'Rogues Flying Fortress',
     theme: 'fortress',
     width: 2800,
@@ -180,7 +180,7 @@ export const STAGES: StageConfig[] = [
     chestReward: {
       type: 'cake',
       title: '究極草莓千層酥 🍰👑',
-      description: '傳說中被怪盜團首領奪走的夢幻極品甜點！奪回它，享受無上的野餐幸福！',
+      description: '傳說中被盜賊團首領奪走的夢幻極品甜點！奪回它，享受無上的野餐幸福！',
     },
   },
 ];

@@ -1,7 +1,6 @@
 /**
- * Procedural Sprite & Character Renderer for Kirby: Squeak Squad Web Edition
- * Dedicated rendering for all classic Kirby enemies and Nutty Rogue gang members.
- * Strictly NO flat rectangles: expressive eyes, hats, weapons, animated bobbing, accessories!
+ * Procedural sprite renderer for the original enemies of "Thistle & the Raccoon Bandits".
+ * Every character here is an original design drawn with canvas paths.
  */
 
 import { Entity } from '../types/game';
@@ -12,662 +11,461 @@ export interface RenderEnemyContext {
   time: number; // for smooth idle animation / walk cycle
 }
 
-/**
- * 1. 瓦豆魯迪 (Waddle Dee) - 經典橘色圓滾滾小可愛
- */
-export function drawWaddleDee(ctx: CanvasRenderingContext2D, ent: Entity, time: number) {
-  const cx = ent.x + ent.w / 2;
-  const cy = ent.y + ent.h / 2;
-  const bob = Math.sin(time * 0.08 + ent.x) * 2;
-  const facing = ent.facing || 1;
-
-  // 1. 褐色雙腳 (圓潤橢圓)
-  ctx.fillStyle = '#C2410C'; // orange-700
+function eye(ctx: CanvasRenderingContext2D, x: number, y: number, r = 2.6) {
+  ctx.fillStyle = '#111827';
   ctx.beginPath();
-  ctx.ellipse(cx - 8, cy + 11 + bob, 6, 4, 0, 0, Math.PI * 2);
+  ctx.arc(x, y, r, 0, Math.PI * 2);
   ctx.fill();
-  ctx.beginPath();
-  ctx.ellipse(cx + 8, cy + 11 + bob, 6, 4, 0, 0, Math.PI * 2);
-  ctx.fill();
-
-  // 2. 圓滾滾橘色身體
-  ctx.fillStyle = '#FB923C'; // orange-400
-  ctx.beginPath();
-  ctx.arc(cx, cy + bob, 14, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.strokeStyle = '#EA580C';
-  ctx.lineWidth = 1.5;
-  ctx.stroke();
-
-  // 3. 臉頰奶黃色心形面盤 (Waddle Dee 招牌心形膚色面孔)
-  ctx.fillStyle = '#FEF08A'; // yellow-200
-  ctx.beginPath();
-  ctx.ellipse(cx + facing * 2, cy + 2 + bob, 10, 9, 0, 0, Math.PI * 2);
-  ctx.fill();
-
-  // 4. 水汪汪大眼睛 (黑色長橢圓 + 上方高光)
-  ctx.fillStyle = '#0F172A';
-  const eyeOffset = facing === 1 ? 2 : -4;
-  ctx.beginPath();
-  ctx.ellipse(cx + eyeOffset, cy + bob, 2.5, 5, 0, 0, Math.PI * 2);
-  ctx.ellipse(cx + eyeOffset + facing * 6, cy + bob, 2.5, 5, 0, 0, Math.PI * 2);
-  ctx.fill();
-
-  // 眼睛白色高光
   ctx.fillStyle = '#FFFFFF';
-  ctx.beginPath();
-  ctx.ellipse(cx + eyeOffset, cy - 2 + bob, 1.2, 2.2, 0, 0, Math.PI * 2);
-  ctx.ellipse(cx + eyeOffset + facing * 6, cy - 2 + bob, 1.2, 2.2, 0, 0, Math.PI * 2);
-  ctx.fill();
-
-  // 5. 櫻粉色害羞腮紅
-  ctx.fillStyle = '#F472B6';
-  ctx.beginPath();
-  ctx.arc(cx + eyeOffset - 4 * facing, cy + 4 + bob, 2.5, 0, Math.PI * 2);
-  ctx.arc(cx + eyeOffset + 8 * facing, cy + 4 + bob, 2.5, 0, Math.PI * 2);
-  ctx.fill();
-
-  // 6. 可愛小圓手
-  ctx.fillStyle = '#FB923C';
-  ctx.beginPath();
-  ctx.arc(cx - 12, cy + 2 + bob, 4, 0, Math.PI * 2);
-  ctx.arc(cx + 12, cy + 2 + bob, 4, 0, Math.PI * 2);
-  ctx.fill();
+  ctx.fillRect(x - r * 0.4, y - r * 0.6, r * 0.6, r * 0.6);
 }
 
 /**
- * 2. 劍士騎士 (Sir Kibble) - 穿戴黃金盔甲與迴旋彎刀的勇士
+ * 1. 橡果芽 (Acorn Sprout) — walking acorn with a leaf on its cap
  */
-export function drawSirKibble(ctx: CanvasRenderingContext2D, ent: Entity, time: number) {
+export function drawAcornSprout(ctx: CanvasRenderingContext2D, ent: Entity, time: number) {
   const cx = ent.x + ent.w / 2;
   const cy = ent.y + ent.h / 2;
-  const bob = Math.sin(time * 0.09 + ent.x) * 1.5;
+  const bob = Math.sin(time * 0.15 + ent.x) * 1.5;
   const facing = ent.facing || 1;
 
-  // 1. 金屬護足
-  ctx.fillStyle = '#15803D'; // green-700
-  ctx.beginPath();
-  ctx.ellipse(cx - 8, cy + 13 + bob, 6, 4.5, 0, 0, Math.PI * 2);
-  ctx.ellipse(cx + 8, cy + 13 + bob, 6, 4.5, 0, 0, Math.PI * 2);
-  ctx.fill();
+  // Feet
+  ctx.fillStyle = '#78350F';
+  const step = Math.sin(time * 0.3 + ent.x) * 3;
+  ctx.fillRect(cx - 9 + step, cy + 11, 6, 5);
+  ctx.fillRect(cx + 3 - step, cy + 11, 6, 5);
 
-  // 2. 盔甲圓軀
-  ctx.fillStyle = '#22C55E'; // green-500
+  // Nut body
+  ctx.fillStyle = '#D97706';
   ctx.beginPath();
-  ctx.arc(cx, cy + 2 + bob, 13, 0, Math.PI * 2);
+  ctx.ellipse(cx, cy + 2 + bob, 12, 13, 0, 0, Math.PI * 2);
   ctx.fill();
-  ctx.strokeStyle = '#16A34A';
+  ctx.strokeStyle = '#92400E';
   ctx.lineWidth = 1.5;
   ctx.stroke();
 
-  // 3. 黃金頭盔面甲 (圓弧騎士盔)
-  ctx.fillStyle = '#FACC15'; // yellow-400
+  // Cap with cross-hatch
+  ctx.fillStyle = '#78350F';
   ctx.beginPath();
-  ctx.arc(cx, cy - 3 + bob, 12, Math.PI * 0.9, Math.PI * 2.1);
-  ctx.lineTo(cx, cy + 2 + bob);
-  ctx.closePath();
+  ctx.ellipse(cx, cy - 7 + bob, 14, 7, 0, Math.PI, 0);
   ctx.fill();
-  ctx.strokeStyle = '#CA8A04';
-  ctx.stroke();
-
-  // 頭盔頂部標誌性的大月牙迴旋鏢刃 (Cutter Boomerang)
-  ctx.fillStyle = '#FEF08A';
-  ctx.beginPath();
-  ctx.moveTo(cx - 8 * facing, cy - 14 + bob);
-  ctx.quadraticCurveTo(cx - 16 * facing, cy - 24 + bob, cx + 4 * facing, cy - 22 + bob);
-  ctx.quadraticCurveTo(cx - 4 * facing, cy - 16 + bob, cx + 8 * facing, cy - 13 + bob);
-  ctx.closePath();
-  ctx.fill();
-  ctx.strokeStyle = '#EAB308';
-  ctx.stroke();
-
-  // 4. 頭盔面罩T字形視窗 (神秘黑底 + 銳利雙眼)
-  ctx.fillStyle = '#0F172A';
-  ctx.beginPath();
-  ctx.roundRect(cx + (facing === 1 ? -2 : -6), cy - 4 + bob, 8, 5, 2);
-  ctx.fill();
-  // 銳利黃光眼神
-  ctx.fillStyle = '#FDE047';
-  ctx.fillRect(cx + (facing === 1 ? 0 : -4), cy - 3 + bob, 2.5, 2.5);
-
-  // 5. 佩戴的鋒利長劍 (附有金屬反光)
-  ctx.save();
-  ctx.translate(cx + 12 * facing, cy + 2 + bob);
-  ctx.rotate(facing * 0.3);
-  // 劍柄
-  ctx.fillStyle = '#B45309';
-  ctx.fillRect(-2, 4, 4, 7);
-  // 護手
-  ctx.fillStyle = '#FACC15';
-  ctx.fillRect(-6, 2, 12, 3);
-  // 劍身
-  ctx.fillStyle = '#E2E8F0';
-  ctx.beginPath();
-  ctx.moveTo(-3, 2);
-  ctx.lineTo(0, -18);
-  ctx.lineTo(3, 2);
-  ctx.closePath();
-  ctx.fill();
-  ctx.strokeStyle = '#94A3B8';
+  ctx.strokeStyle = '#A16207';
   ctx.lineWidth = 1;
+  for (let i = -10; i <= 10; i += 5) {
+    ctx.beginPath();
+    ctx.moveTo(cx + i - 2, cy - 12 + bob);
+    ctx.lineTo(cx + i + 2, cy - 7 + bob);
+    ctx.stroke();
+  }
+  // Leaf
+  ctx.fillStyle = '#22C55E';
+  ctx.beginPath();
+  ctx.ellipse(cx + 4, cy - 16 + bob, 6, 2.5, -0.5, 0, Math.PI * 2);
+  ctx.fill();
+
+  eye(ctx, cx + facing * 3, cy + bob);
+  eye(ctx, cx + facing * 9, cy + bob);
+}
+
+/**
+ * 2. 迴旋甲蟲 (Boomer Beetle) — beetle that throws its own horn like a boomerang
+ */
+export function drawBoomerBeetle(ctx: CanvasRenderingContext2D, ent: Entity, time: number) {
+  const cx = ent.x + ent.w / 2;
+  const cy = ent.y + ent.h / 2;
+  const facing = ent.facing || 1;
+  const bob = Math.sin(time * 0.12 + ent.x) * 1.5;
+
+  // Legs
+  ctx.strokeStyle = '#1E3A8A';
+  ctx.lineWidth = 2;
+  for (let i = -1; i <= 1; i++) {
+    ctx.beginPath();
+    ctx.moveTo(cx + i * 7, cy + 6);
+    ctx.lineTo(cx + i * 9, cy + 15);
+    ctx.stroke();
+  }
+
+  // Shell
+  ctx.fillStyle = '#2563EB';
+  ctx.beginPath();
+  ctx.ellipse(cx, cy + bob, 15, 11, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = '#93C5FD';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(cx - facing * 2, cy - 11 + bob);
+  ctx.lineTo(cx - facing * 2, cy + 11 + bob);
   ctx.stroke();
+
+  // Curved horn (boomerang)
+  ctx.strokeStyle = '#FBBF24';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.arc(cx + facing * 14, cy - 6 + bob, 7, facing === 1 ? Math.PI * 0.9 : -Math.PI * 0.1, facing === 1 ? Math.PI * 1.9 : Math.PI * 0.9);
+  ctx.stroke();
+
+  eye(ctx, cx + facing * 9, cy - 2 + bob, 2.2);
+}
+
+/**
+ * 3. 炭火小狗 (Cinder Pup) — charcoal pup with an ember tail
+ */
+export function drawCinderPup(ctx: CanvasRenderingContext2D, ent: Entity, time: number) {
+  const cx = ent.x + ent.w / 2;
+  const cy = ent.y + ent.h / 2;
+  const facing = ent.facing || 1;
+  const wag = Math.sin(time * 0.4) * 4;
+
+  // Ember tail
+  ctx.fillStyle = '#F97316';
+  ctx.beginPath();
+  ctx.moveTo(cx - facing * 10, cy);
+  ctx.lineTo(cx - facing * 22, cy - 10 + wag);
+  ctx.lineTo(cx - facing * 14, cy + 4);
+  ctx.closePath();
+  ctx.fill();
+  ctx.fillStyle = '#FDE047';
+  ctx.beginPath();
+  ctx.arc(cx - facing * 20, cy - 8 + wag, 2.5, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Body
+  ctx.fillStyle = '#374151';
+  ctx.beginPath();
+  ctx.ellipse(cx, cy + 3, 13, 10, 0, 0, Math.PI * 2);
+  ctx.fill();
+  // Glowing cracks
+  ctx.strokeStyle = '#FB923C';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(cx - 6, cy);
+  ctx.lineTo(cx - 2, cy + 4);
+  ctx.lineTo(cx + 2, cy + 1);
+  ctx.stroke();
+
+  // Head + ears
+  ctx.fillStyle = '#4B5563';
+  ctx.beginPath();
+  ctx.arc(cx + facing * 10, cy - 6, 8, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(cx + facing * 6, cy - 12);
+  ctx.lineTo(cx + facing * 5, cy - 20);
+  ctx.lineTo(cx + facing * 11, cy - 13);
+  ctx.closePath();
+  ctx.fill();
+  ctx.fillStyle = '#FDE047';
+  ctx.beginPath();
+  ctx.arc(cx + facing * 12, cy - 7, 2.2, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Legs
+  ctx.fillStyle = '#1F2937';
+  ctx.fillRect(cx - 9, cy + 10, 4, 6);
+  ctx.fillRect(cx + 5, cy + 10, 4, 6);
+}
+
+/**
+ * 4. 炸彈兔 (Bomb Bunny) — hopping rabbit carrying a round bomb
+ */
+export function drawBombBunny(ctx: CanvasRenderingContext2D, ent: Entity, time: number) {
+  const cx = ent.x + ent.w / 2;
+  const cy = ent.y + ent.h / 2;
+  const facing = ent.facing || 1;
+  const hop = Math.abs(Math.sin(time * 0.15 + ent.x)) * -6;
+
+  // Ears
+  ctx.fillStyle = '#E5E7EB';
+  ctx.beginPath();
+  ctx.ellipse(cx - 4, cy - 18 + hop, 3, 9, -0.2, 0, Math.PI * 2);
+  ctx.ellipse(cx + 4, cy - 18 + hop, 3, 9, 0.2, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#FBCFE8';
+  ctx.fillRect(cx - 5, cy - 23 + hop, 2, 8);
+  ctx.fillRect(cx + 3, cy - 23 + hop, 2, 8);
+
+  // Body
+  ctx.fillStyle = '#F3F4F6';
+  ctx.beginPath();
+  ctx.ellipse(cx, cy + hop, 11, 13, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = '#9CA3AF';
+  ctx.lineWidth = 1.2;
+  ctx.stroke();
+
+  // Goggles
+  ctx.fillStyle = '#0EA5E9';
+  ctx.beginPath();
+  ctx.arc(cx + facing * 3, cy - 4 + hop, 3, 0, Math.PI * 2);
+  ctx.arc(cx + facing * 9, cy - 4 + hop, 3, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Bomb in hands
+  ctx.fillStyle = '#111827';
+  ctx.beginPath();
+  ctx.arc(cx + facing * 12, cy + 6 + hop, 6, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = Math.floor(time / 6) % 2 ? '#F97316' : '#FDE047';
+  ctx.fillRect(cx + facing * 12 - 1, cy - 2 + hop, 2, 3);
+}
+
+/**
+ * 5. 霜企鵝 (Frost Penguin) — penguin in a knitted scarf that breathes frost
+ */
+export function drawFrostPenguin(ctx: CanvasRenderingContext2D, ent: Entity, time: number) {
+  const cx = ent.x + ent.w / 2;
+  const cy = ent.y + ent.h / 2;
+  const facing = ent.facing || 1;
+  const sway = Math.sin(time * 0.15 + ent.x) * 0.12;
+
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.rotate(sway);
+
+  // Body
+  ctx.fillStyle = '#1E293B';
+  ctx.beginPath();
+  ctx.ellipse(0, 2, 12, 15, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#F8FAFC';
+  ctx.beginPath();
+  ctx.ellipse(facing * 3, 5, 8, 11, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Scarf
+  ctx.fillStyle = '#38BDF8';
+  ctx.fillRect(-11, -5, 22, 4);
+  ctx.fillRect(-facing * 9, -3, 4, 9);
+
+  // Beak + eye
+  ctx.fillStyle = '#F59E0B';
+  ctx.beginPath();
+  ctx.moveTo(facing * 8, -9);
+  ctx.lineTo(facing * 15, -7);
+  ctx.lineTo(facing * 8, -5);
+  ctx.closePath();
+  ctx.fill();
+  eye(ctx, facing * 4, -10, 2);
+
+  // Feet
+  ctx.fillStyle = '#F59E0B';
+  ctx.fillRect(-8, 15, 6, 3);
+  ctx.fillRect(2, 15, 6, 3);
   ctx.restore();
 }
 
 /**
- * 3. 烈火獸 (Hot Head) - 噴吐烈火的紅毛小獅獸
+ * 6. 電光蛞蝓 (Volt Slug) — slug with lightning antennae
  */
-export function drawHotHead(ctx: CanvasRenderingContext2D, ent: Entity, time: number) {
+export function drawVoltSlug(ctx: CanvasRenderingContext2D, ent: Entity, time: number) {
   const cx = ent.x + ent.w / 2;
   const cy = ent.y + ent.h / 2;
-  const bob = Math.sin(time * 0.1 + ent.x) * 2;
   const facing = ent.facing || 1;
+  const squish = Math.sin(time * 0.2 + ent.x) * 2;
 
-  // 1. 深紅雙腳
-  ctx.fillStyle = '#991B1B';
+  ctx.fillStyle = '#A3E635';
   ctx.beginPath();
-  ctx.ellipse(cx - 8, cy + 12 + bob, 6, 4, 0, 0, Math.PI * 2);
-  ctx.ellipse(cx + 8, cy + 12 + bob, 6, 4, 0, 0, Math.PI * 2);
+  ctx.ellipse(cx, cy + 6, 15 + squish, 8 - squish * 0.4, 0, 0, Math.PI * 2);
   ctx.fill();
-
-  // 2. 圓滾滾紅色身軀
-  ctx.fillStyle = '#EF4444'; // red-500
-  ctx.beginPath();
-  ctx.arc(cx, cy + 2 + bob, 14, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.strokeStyle = '#DC2626';
+  ctx.strokeStyle = '#4D7C0F';
   ctx.lineWidth = 1.5;
   ctx.stroke();
-
-  // 3. 頭頂不斷搖曳的熊熊火焰 (Flame Hair)
-  const flameWiggle1 = Math.sin(time * 0.2) * 3;
-  const flameWiggle2 = Math.cos(time * 0.25) * 2.5;
-
-  // 外圈大火 (Orange-Red)
-  ctx.fillStyle = '#F97316';
+  // Head bump
+  ctx.fillStyle = '#BEF264';
   ctx.beginPath();
-  ctx.moveTo(cx - 10, cy - 8 + bob);
-  ctx.quadraticCurveTo(cx - 12 + flameWiggle1, cy - 24 + bob, cx + flameWiggle1, cy - 28 + bob);
-  ctx.quadraticCurveTo(cx + 12 + flameWiggle2, cy - 20 + bob, cx + 10, cy - 8 + bob);
-  ctx.closePath();
+  ctx.arc(cx + facing * 9, cy + 1, 7, 0, Math.PI * 2);
   ctx.fill();
-
-  // 內圈核心熾烈黃火
-  ctx.fillStyle = '#FACC15';
+  // Antennae with sparks
+  ctx.strokeStyle = '#4D7C0F';
+  ctx.lineWidth = 1.5;
   ctx.beginPath();
-  ctx.moveTo(cx - 5, cy - 8 + bob);
-  ctx.quadraticCurveTo(cx - 6 + flameWiggle2, cy - 18 + bob, cx + flameWiggle1 * 0.5, cy - 22 + bob);
-  ctx.quadraticCurveTo(cx + 6 + flameWiggle1, cy - 15 + bob, cx + 5, cy - 8 + bob);
-  ctx.closePath();
+  ctx.moveTo(cx + facing * 8, cy - 4);
+  ctx.lineTo(cx + facing * 6, cy - 14);
+  ctx.moveTo(cx + facing * 12, cy - 4);
+  ctx.lineTo(cx + facing * 14, cy - 14);
+  ctx.stroke();
+  const on = Math.floor(time / 5) % 2 === 0;
+  ctx.fillStyle = on ? '#FACC15' : '#FFFFFF';
+  ctx.beginPath();
+  ctx.arc(cx + facing * 6, cy - 15, 2.5, 0, Math.PI * 2);
+  ctx.arc(cx + facing * 14, cy - 15, 2.5, 0, Math.PI * 2);
   ctx.fill();
+  eye(ctx, cx + facing * 11, cy, 1.8);
+}
 
-  // 4. 大號喇叭狀火砲嘴 (Snout)
-  ctx.fillStyle = '#FBBF24'; // amber-400
+function raccoonHead(ctx: CanvasRenderingContext2D, x: number, y: number, facing: number, scale = 1) {
+  // Ears
+  ctx.fillStyle = '#6B7280';
   ctx.beginPath();
-  ctx.ellipse(cx + 8 * facing, cy + 4 + bob, 6, 5, 0, 0, Math.PI * 2);
+  ctx.arc(x - 7 * scale, y - 8 * scale, 4 * scale, 0, Math.PI * 2);
+  ctx.arc(x + 7 * scale, y - 8 * scale, 4 * scale, 0, Math.PI * 2);
   ctx.fill();
-  ctx.fillStyle = '#78350F';
+  // Head
+  ctx.fillStyle = '#9CA3AF';
   ctx.beginPath();
-  ctx.arc(cx + 10 * facing, cy + 4 + bob, 3, 0, Math.PI * 2);
+  ctx.ellipse(x, y, 11 * scale, 9 * scale, 0, 0, Math.PI * 2);
   ctx.fill();
-
-  // 5. 熱血大眼
-  ctx.fillStyle = '#0F172A';
+  // Mask band
+  ctx.fillStyle = '#1F2937';
   ctx.beginPath();
-  ctx.ellipse(cx + 2 * facing, cy - 1 + bob, 2.5, 4.5, 0, 0, Math.PI * 2);
+  ctx.ellipse(x + facing * 2 * scale, y - 1 * scale, 10 * scale, 3.5 * scale, 0, 0, Math.PI * 2);
   ctx.fill();
   ctx.fillStyle = '#FFFFFF';
   ctx.beginPath();
-  ctx.arc(cx + 2 * facing, cy - 2 + bob, 1.2, 0, Math.PI * 2);
+  ctx.arc(x + facing * 0.5 * scale, y - 1 * scale, 1.8 * scale, 0, Math.PI * 2);
+  ctx.arc(x + facing * 6 * scale, y - 1 * scale, 1.8 * scale, 0, Math.PI * 2);
+  ctx.fill();
+  // Muzzle + nose
+  ctx.fillStyle = '#F3F4F6';
+  ctx.beginPath();
+  ctx.ellipse(x + facing * 7 * scale, y + 4 * scale, 5 * scale, 3.5 * scale, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#111827';
+  ctx.beginPath();
+  ctx.arc(x + facing * 11 * scale, y + 3 * scale, 1.6 * scale, 0, Math.PI * 2);
   ctx.fill();
 }
 
-/**
- * 4. 炸彈小丑 (Poppy Bros. Jr.) - 戴著藍色尖頂小丑帽與紅白球球的敏捷炸彈客
- */
-export function drawPoppyBros(ctx: CanvasRenderingContext2D, ent: Entity, time: number) {
-  const cx = ent.x + ent.w / 2;
-  const cy = ent.y + ent.h / 2;
-  const bob = Math.sin(time * 0.12 + ent.x) * 2;
-  const facing = ent.facing || 1;
-
-  // 1. 棕色小短靴
-  ctx.fillStyle = '#92400E';
-  ctx.beginPath();
-  ctx.ellipse(cx - 7, cy + 12 + bob, 5, 3.5, 0, 0, Math.PI * 2);
-  ctx.ellipse(cx + 7, cy + 12 + bob, 5, 3.5, 0, 0, Math.PI * 2);
-  ctx.fill();
-
-  // 2. 圓滾滾身軀
-  ctx.fillStyle = '#F59E0B'; // amber-500
-  ctx.beginPath();
-  ctx.arc(cx, cy + 3 + bob, 12, 0, Math.PI * 2);
-  ctx.fill();
-
-  // 3. 藍色小丑尖頂高帽 (Jester Cap)
-  ctx.fillStyle = '#3B82F6'; // blue-500
-  ctx.beginPath();
-  ctx.moveTo(cx - 11, cy - 5 + bob);
-  ctx.lineTo(cx + 11, cy - 5 + bob);
-  ctx.quadraticCurveTo(cx + 8 * facing, cy - 22 + bob, cx - 18 * facing, cy - 20 + bob);
-  ctx.closePath();
-  ctx.fill();
-  ctx.strokeStyle = '#1D4ED8';
-  ctx.lineWidth = 1;
-  ctx.stroke();
-
-  // 帽子頂端白絨毛球
-  ctx.fillStyle = '#FFFFFF';
-  ctx.beginPath();
-  ctx.arc(cx - 18 * facing, cy - 20 + bob, 4, 0, Math.PI * 2);
-  ctx.fill();
-
-  // 4. 白色小丑荷葉領 (Collar ruffle)
-  ctx.fillStyle = '#FFFFFF';
-  for (let r = -2; r <= 2; r++) {
+function ringedTail(ctx: CanvasRenderingContext2D, x: number, y: number, facing: number, time: number) {
+  const sway = Math.sin(time * 0.2) * 3;
+  for (let i = 0; i < 4; i++) {
+    ctx.fillStyle = i % 2 === 0 ? '#6B7280' : '#1F2937';
     ctx.beginPath();
-    ctx.arc(cx + r * 5, cy + 9 + bob, 3, 0, Math.PI * 2);
+    ctx.ellipse(x - facing * (6 + i * 5), y - i * 3 + sway * (i / 3), 5, 4, 0, 0, Math.PI * 2);
     ctx.fill();
   }
+}
 
-  // 5. 調皮小丑臉 (微笑、大眼、小圓鼻)
-  ctx.fillStyle = '#0F172A';
-  ctx.beginPath();
-  ctx.ellipse(cx + 2 * facing, cy + 1 + bob, 2, 4, 0, 0, Math.PI * 2);
-  ctx.fill();
-  // 紅圓鼻
-  ctx.fillStyle = '#EF4444';
-  ctx.beginPath();
-  ctx.arc(cx + 6 * facing, cy + 3 + bob, 2.5, 0, Math.PI * 2);
-  ctx.fill();
+/**
+ * 7. 浣熊小嘍囉 (Raccoon Grunt) — bandit with a striped shirt and a sack
+ */
+export function drawRaccoonGrunt(ctx: CanvasRenderingContext2D, ent: Entity, time: number) {
+  const cx = ent.x + ent.w / 2;
+  const cy = ent.y + ent.h / 2;
+  const facing = ent.facing || 1;
+  const run = Math.sin(time * 0.4 + ent.x) * 3;
 
-  // 6. 手上抱著的黑色經典炸彈 (Classic Round Fuse Bomb)
-  const bx = cx + 13 * facing;
-  const by = cy + 4 + bob;
-  ctx.fillStyle = '#1E293B'; // dark slate
+  ringedTail(ctx, cx - facing * 6, cy + 6, facing, time);
+
+  // Legs
+  ctx.fillStyle = '#374151';
+  ctx.fillRect(cx - 6 + run, cy + 10, 4, 7);
+  ctx.fillRect(cx + 2 - run, cy + 10, 4, 7);
+
+  // Striped shirt
+  ctx.fillStyle = '#F9FAFB';
+  ctx.fillRect(cx - 8, cy - 2, 16, 13);
+  ctx.fillStyle = '#DC2626';
+  ctx.fillRect(cx - 8, cy + 1, 16, 2);
+  ctx.fillRect(cx - 8, cy + 6, 16, 2);
+
+  raccoonHead(ctx, cx, cy - 10, facing);
+
+  // Loot sack
+  ctx.fillStyle = '#A16207';
   ctx.beginPath();
-  ctx.arc(bx, by, 7, 0, Math.PI * 2);
-  ctx.fill();
-  // 導火線與火花
-  ctx.strokeStyle = '#D97706';
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  ctx.moveTo(bx, by - 6);
-  ctx.quadraticCurveTo(bx + 4 * facing, by - 12, bx + 7 * facing, by - 10);
-  ctx.stroke();
-  // 導火線閃爍小火花
-  ctx.fillStyle = Math.random() > 0.5 ? '#FACC15' : '#EF4444';
-  ctx.beginPath();
-  ctx.arc(bx + 7 * facing, by - 10, 2.5, 0, Math.PI * 2);
+  ctx.arc(cx - facing * 12, cy - 2, 6, 0, Math.PI * 2);
   ctx.fill();
 }
 
 /**
- * 5. 雪人奇利 (Chilly) - 頂著毛線帽與鈴鐺項圈的冰雪人
+ * 8. 浣熊壯漢 (Raccoon Brute) — big bandit with a spiked club
  */
-export function drawChilly(ctx: CanvasRenderingContext2D, ent: Entity, time: number) {
+export function drawRaccoonBrute(ctx: CanvasRenderingContext2D, ent: Entity, time: number) {
   const cx = ent.x + ent.w / 2;
   const cy = ent.y + ent.h / 2;
-  const bob = Math.sin(time * 0.08 + ent.x) * 1.5;
   const facing = ent.facing || 1;
+  const swing = Math.sin(time * 0.15) * 0.4;
 
-  // 1. 下半身大雪球
-  ctx.fillStyle = '#E0F2FE'; // sky-100
-  ctx.beginPath();
-  ctx.arc(cx, cy + 7 + bob, 13, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.strokeStyle = '#38BDF8';
-  ctx.lineWidth = 1.5;
-  ctx.stroke();
+  ringedTail(ctx, cx - facing * 10, cy + 8, facing, time);
 
-  // 2. 上半身小雪球
-  ctx.fillStyle = '#F0F9FF';
-  ctx.beginPath();
-  ctx.arc(cx, cy - 3 + bob, 10, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.strokeStyle = '#38BDF8';
-  ctx.stroke();
-
-  // 3. 綠白條紋針織毛線帽 (Knit Beanie)
-  ctx.fillStyle = '#16A34A'; // green-600
-  ctx.beginPath();
-  ctx.arc(cx, cy - 8 + bob, 9, Math.PI, Math.PI * 2);
-  ctx.closePath();
-  ctx.fill();
-  // 帽沿
-  ctx.fillStyle = '#FACC15';
-  ctx.fillRect(cx - 10, cy - 9 + bob, 20, 3);
-  // 帽子頂端白毛球
-  ctx.fillStyle = '#FFFFFF';
-  ctx.beginPath();
-  ctx.arc(cx, cy - 18 + bob, 3.5, 0, Math.PI * 2);
-  ctx.fill();
-
-  // 4. 脖子上的紅項圈與黃金小鈴鐺 (Bell Collar)
-  ctx.fillStyle = '#EF4444';
-  ctx.fillRect(cx - 8, cy + 1 + bob, 16, 2.5);
-  ctx.fillStyle = '#FACC15';
-  ctx.beginPath();
-  ctx.arc(cx + 2 * facing, cy + 3 + bob, 3, 0, Math.PI * 2);
-  ctx.fill();
-
-  // 5. 藍色豆豆眼與微腮紅
-  ctx.fillStyle = '#0284C7';
-  ctx.beginPath();
-  ctx.arc(cx + 1 * facing, cy - 3 + bob, 1.8, 0, Math.PI * 2);
-  ctx.arc(cx + 6 * facing, cy - 3 + bob, 1.8, 0, Math.PI * 2);
-  ctx.fill();
-
-  // 6. 雪晶雪花飄散效果
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
-  ctx.beginPath();
-  ctx.arc(cx - 11, cy + bob, 1.5, 0, Math.PI * 2);
-  ctx.arc(cx + 12, cy - 6 + bob, 2, 0, Math.PI * 2);
-  ctx.fill();
-}
-
-/**
- * 6. 火花精靈 (Sparky) - 充滿高壓電流彈跳的透明水滴球體
- */
-export function drawSparky(ctx: CanvasRenderingContext2D, ent: Entity, time: number) {
-  const cx = ent.x + ent.w / 2;
-  const cy = ent.y + ent.h / 2;
-  const bounce = Math.abs(Math.sin(time * 0.15 + ent.x)) * 6;
-  const facing = ent.facing || 1;
-
-  // 1. 電光金黃水滴型果凍身體
-  ctx.fillStyle = '#FDE047'; // yellow-300
-  ctx.beginPath();
-  ctx.ellipse(cx, cy - bounce + 2, 13, 11 + bounce * 0.3, 0, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.strokeStyle = '#EAB308';
-  ctx.lineWidth = 1.5;
-  ctx.stroke();
-
-  // 2. 身體外圍滋滋跳動的閃電折線 (Electric arcs)
-  ctx.strokeStyle = '#FFFFFF';
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  const arcOffset = (time * 0.3) % 4;
-  ctx.moveTo(cx - 13, cy - bounce);
-  ctx.lineTo(cx - 18, cy - bounce - 4);
-  ctx.lineTo(cx - 15, cy - bounce - 10);
-  ctx.moveTo(cx + 13, cy - bounce);
-  ctx.lineTo(cx + 18, cy - bounce + 4);
-  ctx.lineTo(cx + 16, cy - bounce + 10);
-  ctx.stroke();
-
-  // 3. 閃亮發光大眼
-  ctx.fillStyle = '#0F172A';
-  ctx.beginPath();
-  ctx.arc(cx + 2 * facing, cy - bounce + 1, 2.5, 0, Math.PI * 2);
-  ctx.arc(cx + 7 * facing, cy - bounce + 1, 2.5, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.fillStyle = '#FFFFFF';
-  ctx.fillRect(cx + 2 * facing, cy - bounce, 1.5, 1.5);
-  ctx.fillRect(cx + 7 * facing, cy - bounce, 1.5, 1.5);
-
-  // 4. 頭頂閃電狀小觸角 (Antenna)
-  ctx.strokeStyle = '#F59E0B';
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(cx, cy - bounce - 9);
-  ctx.lineTo(cx + 4, cy - bounce - 16);
-  ctx.lineTo(cx - 1, cy - bounce - 18);
-  ctx.lineTo(cx + 5, cy - bounce - 23);
-  ctx.stroke();
-  // 觸角尖端亮晶星
-  ctx.fillStyle = '#FFFFFF';
-  ctx.beginPath();
-  ctx.arc(cx + 5, cy - bounce - 23, 2, 0, Math.PI * 2);
-  ctx.fill();
-}
-
-/**
- * 7. 怪盜小兵 (Squeaker Minion) - 松鼠怪盜團的可愛紅色小老鼠/小松鼠小嘍囉
- */
-export function drawSqueaker(ctx: CanvasRenderingContext2D, ent: Entity, time: number) {
-  const cx = ent.x + ent.w / 2;
-  const cy = ent.y + ent.h / 2;
-  const run = Math.sin(time * 0.2 + ent.x) * 3;
-  const facing = ent.facing || 1;
-
-  // 1. 蓬鬆細長松鼠尾巴 (Wavy tail)
-  ctx.strokeStyle = '#DC2626';
-  ctx.lineWidth = 4;
-  ctx.beginPath();
-  ctx.moveTo(cx - 8 * facing, cy + 4);
-  ctx.quadraticCurveTo(cx - 18 * facing, cy - 8 + run, cx - 14 * facing, cy - 16 + run);
-  ctx.stroke();
-
-  // 2. 紅色小松鼠身軀
-  ctx.fillStyle = '#EF4444'; // red-500
-  ctx.beginPath();
-  ctx.ellipse(cx, cy + 2, 11, 10, 0, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.strokeStyle = '#B91C1C';
-  ctx.lineWidth = 1.2;
-  ctx.stroke();
-
-  // 3. 圓圓的大松鼠耳朵 (內耳粉色)
-  ctx.fillStyle = '#EF4444';
-  ctx.beginPath();
-  ctx.arc(cx - 5, cy - 8, 4.5, 0, Math.PI * 2);
-  ctx.arc(cx + 5, cy - 8, 4.5, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.fillStyle = '#FECDD3'; // rose-200
-  ctx.beginPath();
-  ctx.arc(cx - 5, cy - 8, 2.5, 0, Math.PI * 2);
-  ctx.arc(cx + 5, cy - 8, 2.5, 0, Math.PI * 2);
-  ctx.fill();
-
-  // 4. 白色圓肚皮
-  ctx.fillStyle = '#FEE2E2';
-  ctx.beginPath();
-  ctx.ellipse(cx + 2 * facing, cy + 4, 6, 5, 0, 0, Math.PI * 2);
-  ctx.fill();
-
-  // 5. 調皮黑眼球與小尖鼻
-  ctx.fillStyle = '#0F172A';
-  ctx.beginPath();
-  ctx.arc(cx + 4 * facing, cy, 1.8, 0, Math.PI * 2);
-  ctx.fill();
-  // 尖鼻
-  ctx.fillStyle = '#450A0A';
-  ctx.beginPath();
-  ctx.arc(cx + 9 * facing, cy + 1, 1.5, 0, Math.PI * 2);
-  ctx.fill();
-
-  // 6. 奔跑短腿
-  ctx.fillStyle = '#991B1B';
-  ctx.beginPath();
-  ctx.ellipse(cx - 5 + run, cy + 11, 3.5, 2.5, 0, 0, Math.PI * 2);
-  ctx.ellipse(cx + 5 - run, cy + 11, 3.5, 2.5, 0, 0, Math.PI * 2);
-  ctx.fill();
-}
-
-/**
- * 8. 怪盜刺客·斯派克 (Spike / Spinni) - 戴黃墨鏡、紅色紳士帽、手持雙爪手套的敏捷怪盜
- */
-export function drawRogueSpike(ctx: CanvasRenderingContext2D, ent: Entity, time: number) {
-  const cx = ent.x + ent.w / 2;
-  const cy = ent.y + ent.h / 2;
-  const run = Math.sin(time * 0.22 + ent.x) * 3;
-  const facing = ent.facing || 1;
-
-  // 1. 披風飄動 (Red/Dark Cape)
-  ctx.fillStyle = '#7F1D1D';
-  ctx.beginPath();
-  ctx.moveTo(cx - 4 * facing, cy - 2);
-  ctx.quadraticCurveTo(cx - 16 * facing, cy + 6 + run, cx - 22 * facing, cy + 18 + run);
-  ctx.lineTo(cx - 6 * facing, cy + 14);
-  ctx.closePath();
-  ctx.fill();
-
-  // 2. 刺客大松鼠身軀
-  ctx.fillStyle = '#DC2626'; // red-600
+  // Body (vest)
+  ctx.fillStyle = '#4B5563';
   ctx.beginPath();
   ctx.ellipse(cx, cy + 4, 14, 13, 0, 0, Math.PI * 2);
   ctx.fill();
-  ctx.strokeStyle = '#991B1B';
-  ctx.lineWidth = 1.5;
-  ctx.stroke();
+  ctx.fillStyle = '#7C2D12';
+  ctx.fillRect(cx - 9, cy - 4, 18, 14);
+  ctx.fillStyle = '#FBBF24';
+  ctx.fillRect(cx - 1, cy - 2, 2, 2);
+  ctx.fillRect(cx - 1, cy + 3, 2, 2);
 
-  // 3. 標誌性經典怪盜黑墨鏡/眼罩 (Thief Visor / Shades)
-  ctx.fillStyle = '#0F172A'; // deep black
-  ctx.beginPath();
-  ctx.roundRect(cx - 8, cy - 2, 18 * facing, 7, 3);
-  ctx.fill();
-  // 鏡片黃金反光
-  ctx.fillStyle = '#FACC15';
-  ctx.fillRect(cx - 4, cy - 1, 4 * facing, 4);
+  raccoonHead(ctx, cx, cy - 12, facing, 1.15);
 
-  // 4. 高雅怪盜紳士禮帽 (Rogue Top Hat)
-  ctx.fillStyle = '#0F172A'; // hat base
-  // 寬帽沿
-  ctx.beginPath();
-  ctx.ellipse(cx, cy - 8, 16, 4, 0, 0, Math.PI * 2);
-  ctx.fill();
-  // 高圓頂
-  ctx.fillRect(cx - 10, cy - 22, 20, 14);
-  // 帽子紅絲帶 (Ribbon)
-  ctx.fillStyle = '#DC2626';
-  ctx.fillRect(cx - 10, cy - 12, 20, 3.5);
-  // 紳士帽羽毛裝飾 (Feather)
-  ctx.strokeStyle = '#FACC15';
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(cx - 6 * facing, cy - 14);
-  ctx.quadraticCurveTo(cx - 14 * facing, cy - 26, cx - 8 * facing, cy - 28);
-  ctx.stroke();
+  // Club
+  ctx.save();
+  ctx.translate(cx + facing * 14, cy);
+  ctx.rotate(facing * (-0.6 + swing));
+  ctx.fillStyle = '#92400E';
+  ctx.fillRect(-2, -20, 5, 22);
+  ctx.fillStyle = '#D1D5DB';
+  ctx.fillRect(-4, -20, 2, 2);
+  ctx.fillRect(3, -16, 2, 2);
+  ctx.restore();
 
-  // 5. 標誌性鋒利利爪手套 (Claws Weapon)
-  const clawX = cx + 14 * facing;
-  const clawY = cy + 4;
-  ctx.fillStyle = '#CBD5E1';
-  for (let c = -1; c <= 1; c++) {
-    ctx.beginPath();
-    ctx.moveTo(clawX, clawY + c * 4);
-    ctx.lineTo(clawX + 8 * facing, clawY + c * 3);
-    ctx.lineTo(clawX, clawY + c * 4 + 2);
-    ctx.closePath();
-    ctx.fill();
-  }
+  // Feet
+  ctx.fillStyle = '#1F2937';
+  ctx.fillRect(cx - 10, cy + 15, 8, 4);
+  ctx.fillRect(cx + 2, cy + 15, 8, 4);
 }
 
 /**
- * 9. 怪盜團首領·男爵 (Baron Squeak / Daroach)
- * 手持三元魔導杖、身披華麗紫紅色燕尾披風、戴著羽飾魔術大禮帽與白鬍鬚的紳士首領！
+ * 9. 浣熊首領 面具男爵 (Baron Masko) — bandit boss with goggles, aviator scarf and a lantern
  */
-export function drawBaronSqueak(ctx: CanvasRenderingContext2D, ent: Entity, time: number) {
+export function drawBaronMasko(ctx: CanvasRenderingContext2D, ent: Entity, time: number) {
   const cx = ent.x + ent.w / 2;
   const cy = ent.y + ent.h / 2;
-  const floatBob = Math.sin(time * 0.08) * 3;
   const facing = ent.facing || -1;
+  const floatBob = Math.sin(time * 0.08) * 3;
 
-  // 1. 飄逸的深紫紅色燕尾披風 (Flowing Royal Cape)
-  ctx.fillStyle = '#581C87'; // purple-900
-  ctx.beginPath();
-  ctx.moveTo(cx - 6 * facing, cy - 8 + floatBob);
-  ctx.quadraticCurveTo(cx - 28 * facing, cy + 10 + floatBob, cx - 26 * facing, cy + 30 + floatBob);
-  ctx.lineTo(cx - 8 * facing, cy + 24 + floatBob);
-  ctx.closePath();
-  ctx.fill();
-  ctx.strokeStyle = '#A855F7';
-  ctx.lineWidth = 1.5;
-  ctx.stroke();
+  // Propeller backpack (lets the boss hover)
+  ctx.fillStyle = '#6B7280';
+  ctx.fillRect(cx - facing * 16 - 5, cy - 6 + floatBob, 10, 18);
+  const spin = Math.abs(Math.sin(time * 0.6)) * 16 + 2;
+  ctx.fillStyle = '#D1D5DB';
+  ctx.fillRect(cx - facing * 16 - spin / 2, cy - 12 + floatBob, spin, 3);
 
-  // 2. 身軀 (穿著整齊黑色晚禮服背心)
-  ctx.fillStyle = '#7E22CE'; // purple-700
-  ctx.beginPath();
-  ctx.ellipse(cx, cy + 6 + floatBob, 17, 18, 0, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.strokeStyle = '#4C1D95';
-  ctx.lineWidth = 1.5;
-  ctx.stroke();
+  ringedTail(ctx, cx - facing * 12, cy + 18 + floatBob, facing, time);
 
-  // 白色襯衫與紅色領結 (Bowtie & Shirt)
-  ctx.fillStyle = '#F8FAFC';
+  // Body: green aviator jacket
+  ctx.fillStyle = '#365314';
   ctx.beginPath();
-  ctx.moveTo(cx - 6, cy - 4 + floatBob);
-  ctx.lineTo(cx + 6, cy - 4 + floatBob);
-  ctx.lineTo(cx, cy + 6 + floatBob);
-  ctx.closePath();
+  ctx.ellipse(cx, cy + 10 + floatBob, 16, 16, 0, 0, Math.PI * 2);
   ctx.fill();
-  // 紅領結
+  ctx.fillStyle = '#A3E635';
+  ctx.fillRect(cx - 2, cy - 2 + floatBob, 4, 22);
+
+  // Long scarf
   ctx.fillStyle = '#EF4444';
+  ctx.fillRect(cx - 12, cy - 6 + floatBob, 24, 5);
   ctx.beginPath();
-  ctx.arc(cx, cy - 3 + floatBob, 3, 0, Math.PI * 2);
+  ctx.moveTo(cx - facing * 10, cy - 4 + floatBob);
+  ctx.lineTo(cx - facing * 28, cy + 2 + Math.sin(time * 0.3) * 4 + floatBob);
+  ctx.lineTo(cx - facing * 26, cy + 8 + floatBob);
+  ctx.lineTo(cx - facing * 8, cy + 1 + floatBob);
+  ctx.closePath();
   ctx.fill();
 
-  // 3. 威嚴紳士八字白鬍鬚 (Signature Gentleman Moustache)
-  ctx.fillStyle = '#FFFFFF';
+  raccoonHead(ctx, cx, cy - 16 + floatBob, facing, 1.4);
+
+  // Aviator goggles on forehead
+  ctx.fillStyle = '#92400E';
+  ctx.fillRect(cx - 15, cy - 30 + floatBob, 30, 4);
+  ctx.fillStyle = '#FDE68A';
   ctx.beginPath();
-  ctx.ellipse(cx - 7 * facing, cy + 2 + floatBob, 7, 3, facing * 0.2, 0, Math.PI * 2);
-  ctx.ellipse(cx + 7 * facing, cy + 2 + floatBob, 7, 3, -facing * 0.2, 0, Math.PI * 2);
+  ctx.arc(cx - 5, cy - 28 + floatBob, 4, 0, Math.PI * 2);
+  ctx.arc(cx + 5, cy - 28 + floatBob, 4, 0, Math.PI * 2);
   ctx.fill();
 
-  // 4. 神秘而銳利的金色眼眸 (Golden glowing eyes)
-  ctx.fillStyle = '#0F172A';
-  ctx.beginPath();
-  ctx.ellipse(cx + 3 * facing, cy - 5 + floatBob, 3, 5, 0, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.fillStyle = '#FACC15';
-  ctx.beginPath();
-  ctx.arc(cx + 3 * facing, cy - 5 + floatBob, 2, 0, Math.PI * 2);
-  ctx.fill();
-
-  // 5. 華麗魔術羽飾高禮帽 (Grand Arch-Thief Top Hat)
-  ctx.fillStyle = '#1E1B4B'; // dark indigo
-  // 寬大帽沿
-  ctx.beginPath();
-  ctx.ellipse(cx, cy - 12 + floatBob, 22, 5, 0, 0, Math.PI * 2);
-  ctx.fill();
-  // 挺拔帽筒
-  ctx.beginPath();
-  ctx.roundRect(cx - 13, cy - 32 + floatBob, 26, 20, [4, 4, 0, 0]);
-  ctx.fill();
-  // 金邊與紅絲帶
-  ctx.fillStyle = '#DC2626';
-  ctx.fillRect(cx - 13, cy - 17 + floatBob, 26, 4.5);
+  // Lantern
   ctx.fillStyle = '#F59E0B';
-  ctx.fillRect(cx - 13, cy - 13 + floatBob, 26, 1.5);
-  // 帽子插著的華麗金色寶石與雪白長羽毛
-  ctx.fillStyle = '#F59E0B';
+  ctx.fillRect(cx + facing * 18 - 5, cy + 4 + floatBob, 10, 12);
+  ctx.fillStyle = Math.floor(time / 8) % 2 ? '#FEF08A' : '#FDE047';
+  ctx.fillRect(cx + facing * 18 - 3, cy + 7 + floatBob, 6, 6);
+  ctx.strokeStyle = '#78350F';
+  ctx.lineWidth = 1.5;
   ctx.beginPath();
-  ctx.arc(cx - 8 * facing, cy - 22 + floatBob, 3.5, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.strokeStyle = '#FFFFFF';
-  ctx.lineWidth = 2.5;
-  ctx.beginPath();
-  ctx.moveTo(cx - 8 * facing, cy - 22 + floatBob);
-  ctx.quadraticCurveTo(cx - 20 * facing, cy - 36 + floatBob, cx - 14 * facing, cy - 44 + floatBob);
+  ctx.arc(cx + facing * 18, cy + 4 + floatBob, 4, Math.PI, 0);
   ctx.stroke();
-
-  // 6. 手持的「三元星芒魔導杖」(Triple Star Magic Wand)
-  const wandX = cx + 18 * facing;
-  const wandY = cy - 2 + floatBob;
-  // 杖身
-  ctx.strokeStyle = '#CA8A04'; // gold metal
-  ctx.lineWidth = 3;
-  ctx.beginPath();
-  ctx.moveTo(wandX, wandY + 22);
-  ctx.lineTo(wandX, wandY - 14);
-  ctx.stroke();
-  // 杖頂魔力星辰寶石
-  ctx.fillStyle = '#A855F7'; // purple magic orb
-  ctx.beginPath();
-  ctx.arc(wandX, wandY - 15, 6, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.fillStyle = '#FFFFFF';
-  ctx.beginPath();
-  ctx.arc(wandX - 1.5, wandY - 17, 2, 0, Math.PI * 2);
-  ctx.fill();
-
-  // 閃爍魔力星芒
-  const starGlow = (Math.sin(time * 0.15) + 1) * 0.5;
-  ctx.fillStyle = `rgba(250, 204, 21, ${0.4 + starGlow * 0.5})`;
-  ctx.beginPath();
-  ctx.arc(wandX, wandY - 15, 9 + starGlow * 3, 0, Math.PI * 2);
-  ctx.fill();
 }

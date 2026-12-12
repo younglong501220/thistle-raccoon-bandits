@@ -1,6 +1,6 @@
 /**
- * Game Types for Kirby: Squeak Squad Web Edition
- * (星之卡比 參上！怪盜團)
+ * Game Types for Thistle & the Raccoon Bandits
+ * (刺刺騎士：浣熊盜賊團)
  */
 
 export type AbilityType =
@@ -21,7 +21,7 @@ export type ItemType =
   | AbilityType
   | 'FoodCherry'
   | 'FoodCake'
-  | 'MaximTomato'
+  | 'HoneyPear'
   | 'GoldenChest'
   | 'SilverChest';
 

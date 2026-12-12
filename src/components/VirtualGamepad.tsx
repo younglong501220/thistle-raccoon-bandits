@@ -95,7 +95,7 @@ export const VirtualGamepad: React.FC<VirtualGamepadProps> = ({
           className="w-12 h-12 rounded-full bg-emerald-700 active:bg-emerald-600 text-white font-bold text-xs flex flex-col items-center justify-center border border-emerald-500 shadow active:scale-95"
         >
           <span>S</span>
-          <span className="text-[8px] font-normal">吞入胃袋</span>
+          <span className="text-[8px] font-normal">吞入背包</span>
         </button>
       </div>
     </div>

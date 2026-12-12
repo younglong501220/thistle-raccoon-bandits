@@ -4,15 +4,15 @@ import { StageData } from '../utils/stageBuilder';
 import { sound } from '../utils/audio';
 import { ABILITIES } from '../utils/constants';
 import {
-  drawWaddleDee,
-  drawSirKibble,
-  drawHotHead,
-  drawPoppyBros,
-  drawChilly,
-  drawSparky,
-  drawSqueaker,
-  drawRogueSpike,
-  drawBaronSqueak,
+  drawAcornSprout,
+  drawBoomerBeetle,
+  drawCinderPup,
+  drawBombBunny,
+  drawFrostPenguin,
+  drawVoltSlug,
+  drawRaccoonGrunt,
+  drawRaccoonBrute,
+  drawBaronMasko,
 } from '../utils/enemyRenderer';
 
 interface ActionCanvasProps {
@@ -126,7 +126,7 @@ export const ActionCanvas: React.FC<ActionCanvasProps> = ({
           sound.playJump();
           addJumpDust(p.x + p.w / 2, p.y + p.h);
         } else {
-          // Floating flight (Kirby flutter)
+          // Floating flight (leaf glider)
           p.isFloating = true;
           p.vy = -5.8;
           sound.playFloatFlap();
@@ -145,7 +145,7 @@ export const ActionCanvas: React.FC<ActionCanvasProps> = ({
           const added = onAddBubble(item);
           if (!added) {
             // Belly was full: equip directly if ability, or restore if food
-            if (item.startsWith('Food') || item === 'MaximTomato') {
+            if (item.startsWith('Food') || item === 'HoneyPear') {
               p.hp = Math.min(p.maxHp, p.hp + 40);
             } else if (item in ABILITIES) {
               p.currentAbility = item as AbilityType;
@@ -415,7 +415,7 @@ export const ActionCanvas: React.FC<ActionCanvasProps> = ({
     }
   };
 
-  // Trigger Squeak Squad Rogues Heist
+  // Trigger raccoon bandit heist
   const triggerHeist = useCallback(() => {
     if (simRef.current.heistTriggered) return;
     simRef.current.heistTriggered = true;
@@ -424,12 +424,12 @@ export const ActionCanvas: React.FC<ActionCanvasProps> = ({
     sound.playBGM('heist');
 
     const p = simRef.current.player;
-    // Spawn Spike the nimble thief and two Squeaker minions
+    // Spawn the brute and two grunt minions
     const spike: Entity = {
       id: `rogue-spike-${Date.now()}`,
       type: 'rogue',
-      subType: 'Spike',
-      name: '怪盜刺客·斯派克 (Spike)',
+      subType: 'Brute',
+      name: '浣熊壯漢·阿岩 (Brute)',
       x: Math.min(stageData.config.width - 200, p.x + 350),
       y: 350,
       w: 36,
@@ -447,8 +447,8 @@ export const ActionCanvas: React.FC<ActionCanvasProps> = ({
     const minion: Entity = {
       id: `rogue-minion-${Date.now()}`,
       type: 'rogue',
-      subType: 'Squeaker',
-      name: '怪盜小兵',
+      subType: 'Grunt',
+      name: '盜賊小兵',
       x: Math.min(stageData.config.width - 200, p.x + 250),
       y: 360,
       w: 26,
@@ -776,7 +776,7 @@ export const ActionCanvas: React.FC<ActionCanvasProps> = ({
             ent.y < inhaleBox.y + inhaleBox.h &&
             ent.y + ent.h > inhaleBox.y
           ) {
-            // Drag toward Kirby's mouth
+            // Drag toward the satchel
             ent.x += (player.x + player.w / 2 - ent.x) * 0.16;
             ent.y += (player.y + player.h / 2 - ent.y) * 0.16;
             ent.isBeingInhaled = true;
@@ -852,7 +852,7 @@ export const ActionCanvas: React.FC<ActionCanvasProps> = ({
             }
           }
 
-          // Boss AI: Baron Squeak
+          // Boss AI: Baron Masko
           if (ent.type === 'boss') {
             ent.aiTimer = (ent.aiTimer || 0) + 1;
             if (ent.aiTimer % 90 === 0) {
@@ -886,7 +886,7 @@ export const ActionCanvas: React.FC<ActionCanvasProps> = ({
 
           // Damage collision between Player and Enemies/Rogues
           if (player.invincibleTimer <= 0) {
-            // Kirby sliding kick attacks enemies
+            // Sliding kick attacks enemies
             if (player.isSliding) {
               if (
                 player.x < ent.x + ent.w &&
@@ -1128,11 +1128,11 @@ export const ActionCanvas: React.FC<ActionCanvasProps> = ({
       }
 
       if (ent.type === 'rogue') {
-        // Render Nutty Rogue members with detailed models
-        if (ent.subType === 'Spike') {
-          drawRogueSpike(ctx, ent, simRef.current.frameCount);
+        // Render raccoon bandit members
+        if (ent.subType === 'Brute') {
+          drawRaccoonBrute(ctx, ent, simRef.current.frameCount);
         } else {
-          drawSqueaker(ctx, ent, simRef.current.frameCount);
+          drawRaccoonGrunt(ctx, ent, simRef.current.frameCount);
         }
 
         // If holding stolen chest
@@ -1149,25 +1149,25 @@ export const ActionCanvas: React.FC<ActionCanvasProps> = ({
       }
 
       if (ent.type === 'boss') {
-        // Render Baron Squeak Boss with grand top hat, magic wand and purple royal cape
-        drawBaronSqueak(ctx, ent, simRef.current.frameCount);
+        // Render Baron Masko boss (goggles, scarf, lantern, propeller pack)
+        drawBaronMasko(ctx, ent, simRef.current.frameCount);
         continue;
       }
 
       // Enemy Characters: Distinct designs, NO rectangles!
       if (ent.type === 'enemy') {
-        if (ent.subType === 'WaddleDee') {
-          drawWaddleDee(ctx, ent, simRef.current.frameCount);
-        } else if (ent.subType === 'SirKibble') {
-          drawSirKibble(ctx, ent, simRef.current.frameCount);
-        } else if (ent.subType === 'HotHead') {
-          drawHotHead(ctx, ent, simRef.current.frameCount);
-        } else if (ent.subType === 'PoppyBros') {
-          drawPoppyBros(ctx, ent, simRef.current.frameCount);
-        } else if (ent.subType === 'Chilly') {
-          drawChilly(ctx, ent, simRef.current.frameCount);
-        } else if (ent.subType === 'Sparky') {
-          drawSparky(ctx, ent, simRef.current.frameCount);
+        if (ent.subType === 'AcornSprout') {
+          drawAcornSprout(ctx, ent, simRef.current.frameCount);
+        } else if (ent.subType === 'BoomerBeetle') {
+          drawBoomerBeetle(ctx, ent, simRef.current.frameCount);
+        } else if (ent.subType === 'CinderPup') {
+          drawCinderPup(ctx, ent, simRef.current.frameCount);
+        } else if (ent.subType === 'BombBunny') {
+          drawBombBunny(ctx, ent, simRef.current.frameCount);
+        } else if (ent.subType === 'FrostPenguin') {
+          drawFrostPenguin(ctx, ent, simRef.current.frameCount);
+        } else if (ent.subType === 'VoltSlug') {
+          drawVoltSlug(ctx, ent, simRef.current.frameCount);
         } else {
           // Fallback procedural enemy if unspecified: round creature with eyes and feet
           const cx = ent.x + ent.w / 2;
@@ -1194,7 +1194,7 @@ export const ActionCanvas: React.FC<ActionCanvasProps> = ({
         continue;
       }
 
-      // Collectible Items & Food (Cherries, Strawberry Cakes, Maxim Tomatoes, Ability Stars)
+      // Collectible Items & Food (Cherries, Strawberry Cakes, Honey Pears, Ability Stars)
       if (ent.type === 'item') {
         const cx = ent.x + ent.w / 2;
         const cy = ent.y + ent.h / 2;
@@ -1239,25 +1239,25 @@ export const ActionCanvas: React.FC<ActionCanvasProps> = ({
           ctx.beginPath();
           ctx.arc(cx - 4, cy - 7 + floatY, 4, 0, Math.PI * 2);
           ctx.fill();
-        } else if (ent.itemType === 'MaximTomato') {
-          // Maxim Tomato: big red tomato with "M" label
-          ctx.fillStyle = '#EF4444';
+        } else if (ent.itemType === 'HoneyPear') {
+          // Honey Pear: golden pear with a leaf (full heal)
+          ctx.fillStyle = '#FACC15';
           ctx.beginPath();
-          ctx.arc(cx, cy + floatY, 12, 0, Math.PI * 2);
+          ctx.arc(cx, cy + 4 + floatY, 11, 0, Math.PI * 2);
+          ctx.arc(cx, cy - 6 + floatY, 7, 0, Math.PI * 2);
           ctx.fill();
-          ctx.strokeStyle = '#991B1B';
+          ctx.strokeStyle = '#A16207';
           ctx.stroke();
-          // Green tomato leaf stem
+          ctx.fillStyle = '#78350F';
+          ctx.fillRect(cx - 1, cy - 16 + floatY, 2, 5);
           ctx.fillStyle = '#16A34A';
           ctx.beginPath();
-          ctx.arc(cx, cy - 11 + floatY, 4, 0, Math.PI * 2);
+          ctx.ellipse(cx + 5, cy - 14 + floatY, 5, 2.5, -0.4, 0, Math.PI * 2);
           ctx.fill();
-          // Bold black 'M' in center
-          ctx.fillStyle = '#000000';
-          ctx.font = 'bold 11px sans-serif';
-          ctx.textAlign = 'center';
-          ctx.fillText('M', cx, cy + 4 + floatY);
-          ctx.textAlign = 'start';
+          ctx.fillStyle = '#FEF9C3';
+          ctx.beginPath();
+          ctx.arc(cx - 4, cy + floatY, 3, 0, Math.PI * 2);
+          ctx.fill();
         } else {
           // Ability Star Dropped
           ctx.fillStyle = ent.color || '#FACC15';
@@ -1308,93 +1308,145 @@ export const ActionCanvas: React.FC<ActionCanvasProps> = ({
       ctx.fill();
     }
 
-    // 7. Render Player (Kirby / Popo)
+    // 7. Render Player: Thistle the hedgehog knight (original character)
     if (player.invincibleTimer % 4 < 2) {
-      const radius = player.mouthItem ? 21 : player.isFloating ? 22 : 18;
       const centerX = player.x + player.w / 2;
       const centerY = player.y + player.h / 2;
-
-      // Body (cute pink circle with highlight)
-      ctx.fillStyle = player.mouthItem ? '#FB7185' : '#F472B6';
-      ctx.beginPath();
-      ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.strokeStyle = '#EC4899';
-      ctx.lineWidth = 2;
-      ctx.stroke();
-
-      // Cheeks Blush
-      ctx.fillStyle = '#F43F5E';
-      ctx.beginPath();
-      ctx.arc(centerX - 8, centerY + 4, 3.5, 0, Math.PI * 2);
-      ctx.arc(centerX + 8, centerY + 4, 3.5, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Big expressive eyes
-      ctx.fillStyle = '#0F172A';
-      const eyeDir = player.facing === 1 ? 4 : -4;
-      ctx.fillRect(centerX + eyeDir - 2, centerY - 6, 4, 9);
-      ctx.fillRect(centerX + eyeDir + 6 * player.facing, centerY - 6, 4, 9);
-      // Eye sparkles
-      ctx.fillStyle = '#FFFFFF';
-      ctx.fillRect(centerX + eyeDir - 1, centerY - 5, 2, 4);
-      ctx.fillRect(centerX + eyeDir + 6 * player.facing + 1, centerY - 5, 2, 4);
-
-      // Feet
-      ctx.fillStyle = '#E11D48';
-      ctx.fillRect(centerX - 14, centerY + radius - 4, 10, 7);
-      ctx.fillRect(centerX + 4, centerY + radius - 4, 10, 7);
-
-      // Active Ability Hat Accessories!
+      const f = player.facing === -1 ? -1 : 1;
+      const full = !!player.mouthItem;
       const ab = player.currentAbility;
-      if (ab === 'Sword' || ab === 'FireSword' || ab === 'IceSword' || ab === 'ThunderSword') {
-        // Hero Cap
-        ctx.fillStyle =
-          ab === 'FireSword'
-            ? '#EA580C'
-            : ab === 'IceSword'
-            ? '#0284C7'
-            : ab === 'ThunderSword'
-            ? '#EAB308'
-            : '#16A34A';
-        ctx.beginPath();
-        ctx.moveTo(centerX - 14, centerY - radius + 4);
-        ctx.lineTo(centerX + 14, centerY - radius + 4);
-        ctx.lineTo(centerX - 24 * player.facing, centerY - radius - 16);
-        ctx.closePath();
-        ctx.fill();
+      const t = simRef.current.frameCount;
 
-        // Sword blade in hand
-        ctx.fillStyle = ab === 'FireSword' ? '#F97316' : ab === 'IceSword' ? '#38BDF8' : '#FDE047';
-        ctx.fillRect(centerX + 16 * player.facing, centerY - 14, 24 * player.facing, 6);
-      } else if (ab === 'Fire' || ab === 'FireBomb') {
-        // Flame Crown
-        ctx.fillStyle = '#EF4444';
+      // Leaf glider when floating
+      if (player.isFloating) {
+        ctx.fillStyle = '#4ADE80';
+        ctx.strokeStyle = '#166534';
+        ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.moveTo(centerX - 12, centerY - radius + 2);
-        ctx.lineTo(centerX - 6, centerY - radius - 14);
-        ctx.lineTo(centerX, centerY - radius);
-        ctx.lineTo(centerX + 6, centerY - radius - 18);
-        ctx.lineTo(centerX + 12, centerY - radius + 2);
+        ctx.ellipse(centerX, centerY - 30 + Math.sin(t * 0.2) * 2, 28, 8, 0, Math.PI, 0);
+        ctx.fill();
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(centerX, centerY - 30);
+        ctx.lineTo(centerX, centerY - 10);
+        ctx.stroke();
+      }
+
+      // Back spikes (fan of triangles behind the body)
+      ctx.fillStyle = '#92400E';
+      for (let i = 0; i < 7; i++) {
+        const ang = f === 1 ? Math.PI * (0.55 + i * 0.13) : Math.PI * (0.45 - i * 0.13);
+        const bx = centerX - f * 4 + Math.cos(ang) * 14;
+        const by = centerY + 2 - Math.sin(ang) * 14;
+        const tx = centerX - f * 4 + Math.cos(ang) * 25;
+        const ty = centerY + 2 - Math.sin(ang) * 25;
+        ctx.beginPath();
+        ctx.moveTo(bx - 4, by);
+        ctx.lineTo(tx, ty);
+        ctx.lineTo(bx + 4, by + 2);
         ctx.closePath();
         ctx.fill();
+      }
+
+      // Body (brown oval) + cream belly
+      ctx.fillStyle = '#B45309';
+      ctx.beginPath();
+      ctx.ellipse(centerX, centerY + 2, 16, 15, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#FDE68A';
+      ctx.beginPath();
+      ctx.ellipse(centerX + f * 5, centerY + 5, 9, 10, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Snout + nose
+      ctx.fillStyle = '#FDE68A';
+      ctx.beginPath();
+      ctx.ellipse(centerX + f * 14, centerY - 2, 8, 6, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#1F2937';
+      ctx.beginPath();
+      ctx.arc(centerX + f * 21, centerY - 3, 2.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Eye
+      ctx.fillStyle = '#111827';
+      ctx.beginPath();
+      ctx.ellipse(centerX + f * 8, centerY - 7, 2.2, 3.2, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(centerX + f * 8 - 0.5, centerY - 9, 1.5, 1.5);
+
+      // Vacuum satchel on the side (bulges when holding something)
+      ctx.fillStyle = full ? '#7C3AED' : '#8B5CF6';
+      ctx.beginPath();
+      ctx.ellipse(centerX - f * 9, centerY + 8, full ? 10 : 6, full ? 9 : 6, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#FBBF24';
+      ctx.fillRect(centerX - f * 9 - 2, centerY + 4, 4, 3);
+
+      // Suction swirl in front when inhaling
+      if (player.isInhaling) {
+        ctx.strokeStyle = 'rgba(255,255,255,0.8)';
+        ctx.lineWidth = 2;
+        for (let k = 0; k < 3; k++) {
+          const off = (t * 2 + k * 10) % 30;
+          ctx.beginPath();
+          ctx.arc(centerX + f * (30 + off), centerY - 2, 4 + k * 3, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      }
+
+      // Boots
+      ctx.fillStyle = '#7F1D1D';
+      if (player.isSliding) {
+        ctx.fillRect(centerX - 12, centerY + 14, 26, 5);
+      } else {
+        ctx.beginPath();
+        ctx.ellipse(centerX - 7, centerY + 17, 6, 4, 0, 0, Math.PI * 2);
+        ctx.ellipse(centerX + 7, centerY + 17, 6, 4, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Ability gear (original accessories)
+      if (ab === 'Sword' || ab === 'FireSword' || ab === 'IceSword' || ab === 'ThunderSword') {
+        ctx.fillStyle = ab === 'FireSword' ? '#F97316' : ab === 'IceSword' ? '#67E8F9' : ab === 'ThunderSword' ? '#FACC15' : '#E5E7EB';
+        ctx.fillRect(centerX + f * 18 - 2, centerY - 22, 4, 22);
+        ctx.fillStyle = '#78350F';
+        ctx.fillRect(centerX + f * 18 - 5, centerY, 10, 3);
+      } else if (ab === 'Fire' || ab === 'FireBomb') {
+        ctx.fillStyle = '#F97316';
+        for (let i = -1; i <= 1; i++) {
+          ctx.beginPath();
+          ctx.moveTo(centerX + i * 7 - 3, centerY - 12);
+          ctx.lineTo(centerX + i * 7, centerY - 22 - Math.abs(Math.sin(t * 0.3 + i)) * 4);
+          ctx.lineTo(centerX + i * 7 + 3, centerY - 12);
+          ctx.closePath();
+          ctx.fill();
+        }
       } else if (ab === 'Ice' || ab === 'IceBomb') {
-        // Ice Tiara
-        ctx.fillStyle = '#38BDF8';
-        ctx.fillRect(centerX - 12, centerY - radius - 8, 24, 10);
+        ctx.fillStyle = '#A5F3FC';
+        ctx.beginPath();
+        ctx.arc(centerX, centerY - 16, 4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillRect(centerX - 1, centerY - 24, 2, 16);
+        ctx.fillRect(centerX - 8, centerY - 17, 16, 2);
       } else if (ab === 'Spark') {
-        // Electric headphones
-        ctx.fillStyle = '#EAB308';
-        ctx.fillRect(centerX - 16, centerY - 10, 6, 14);
-        ctx.fillRect(centerX + 10, centerY - 10, 6, 14);
+        ctx.strokeStyle = '#FACC15';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(centerX - 4, centerY - 14);
+        ctx.lineTo(centerX + 1, centerY - 22);
+        ctx.lineTo(centerX - 1, centerY - 18);
+        ctx.lineTo(centerX + 4, centerY - 26);
+        ctx.stroke();
       }
 
       // Carrying chest over head
       if (player.carryingChest) {
         ctx.fillStyle = '#F59E0B';
-        ctx.fillRect(centerX - 16, centerY - radius - 26, 32, 22);
+        ctx.fillRect(centerX - 16, centerY - 44, 32, 22);
         ctx.strokeStyle = '#D97706';
-        ctx.strokeRect(centerX - 16, centerY - radius - 26, 32, 22);
+        ctx.strokeRect(centerX - 16, centerY - 44, 32, 22);
       }
     }
 
@@ -1432,7 +1484,7 @@ export const ActionCanvas: React.FC<ActionCanvasProps> = ({
       <div className="absolute top-2 left-3 right-3 flex items-center justify-between pointer-events-none select-none">
         {/* Left: HP & Ability Indicator */}
         <div className="flex items-center gap-3 bg-slate-900/85 backdrop-blur-md px-3 py-1.5 rounded-xl border border-slate-700/60 shadow">
-          {/* Kirby Portrait / Ability Icon */}
+          {/* Hero portrait / ability icon */}
           <div
             className="w-8 h-8 rounded-full flex items-center justify-center text-lg font-bold shadow-inner"
             style={{

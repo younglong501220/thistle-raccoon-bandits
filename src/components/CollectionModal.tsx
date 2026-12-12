@@ -49,7 +49,7 @@ export const CollectionModal: React.FC<CollectionModalProps> = ({
       icon: <Snowflake className="w-5 h-5 text-sky-400" />,
     },
     {
-      name: '全滿番茄 🍅',
+      name: '蜂蜜梨 🍐',
       recipe: '🍒 櫻桃/蛋糕 + 🍒 美食',
       desc: '雙倍糖分提煉，瞬間全滿 100% 生命！',
       icon: <Heart className="w-5 h-5 text-rose-500" />,
@@ -70,9 +70,9 @@ export const CollectionModal: React.FC<CollectionModalProps> = ({
         <div className="flex items-center gap-2 mb-4">
           <BookOpen className="w-6 h-6 text-pink-400" />
           <div>
-            <h2 className="text-xl font-bold text-white">波波的秘寶收藏室 (Treasury)</h2>
+            <h2 className="text-xl font-bold text-white">刺刺的秘寶收藏室 (Treasury)</h2>
             <p className="text-xs text-slate-400">
-              記錄已奪回的奧義秘卷、究極草莓千層酥與胃袋合成圖鑑
+              記錄已奪回的奧義秘卷、究極草莓千層酥與背包合成圖鑑
             </p>
           </div>
         </div>
@@ -102,7 +102,7 @@ export const CollectionModal: React.FC<CollectionModalProps> = ({
               </span>
             </div>
             <p className="text-xs text-slate-300 mb-2">
-              波波最心愛的下午茶甜點被怪盜團首領搶走！在關卡中搶得黃金寶箱奪回每一塊碎片！
+              刺刺最心愛的下午茶甜點被盜賊團首領搶走！在關卡中搶得黃金寶箱奪回每一塊碎片！
             </p>
             {/* Progress bar */}
             <div className="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden border border-slate-700">
@@ -159,7 +159,7 @@ export const CollectionModal: React.FC<CollectionModalProps> = ({
         <div>
           <h3 className="text-sm font-bold text-pink-300 flex items-center gap-1.5 mb-2.5">
             <Sparkles className="w-4 h-4 text-pink-400" />
-            【多洛奇團】胃袋合成全圖鑑
+            【浣熊盜賊團】背包合成全圖鑑
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             {fusedList.map((item, idx) => (

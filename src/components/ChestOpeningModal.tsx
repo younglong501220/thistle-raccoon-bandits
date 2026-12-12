@@ -71,7 +71,7 @@ export const ChestOpeningModal: React.FC<ChestOpeningModalProps> = ({
                     👑📦
                   </div>
                   <p className="text-sm text-slate-300 mb-6">
-                    成功擊退怪盜松鼠旅團，安全保全了關卡【黃金大秘寶】！
+                    成功擊退浣熊盜賊團，安全保全了關卡【黃金大秘寶】！
                   </p>
                   <button
                     onClick={handleOpenChest}
@@ -126,7 +126,7 @@ export const ChestOpeningModal: React.FC<ChestOpeningModalProps> = ({
             <div className="py-6">
               <div className="text-5xl mb-3">💨</div>
               <h3 className="font-bold text-base text-slate-200 mb-1">
-                黃金秘寶被怪盜團擄走了！
+                黃金秘寶被盜賊團擄走了！
               </h3>
               <p className="text-xs text-slate-400 max-w-xs mx-auto mb-6">
                 這次很可惜沒能把大寶箱守住。不過你順利抵達了終點！下次記得在盜賊逃向地洞前擊倒他們搶回！

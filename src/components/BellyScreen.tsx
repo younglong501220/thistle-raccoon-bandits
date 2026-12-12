@@ -140,7 +140,7 @@ export const BellyScreen: React.FC<BellyScreenProps> = ({
   // Quick auto-fuse button
   const handleQuickFuse = () => {
     if (bubbles.length < 2) {
-      showToast('胃袋裡至少需要 2 個氣泡才能進行融合！');
+      showToast('背包裡至少需要 2 個氣泡才能進行融合！');
       return;
     }
 
@@ -156,7 +156,7 @@ export const BellyScreen: React.FC<BellyScreenProps> = ({
         }
       }
     }
-    showToast('目前胃袋中沒有符合融合配方的要素！');
+    showToast('目前背包中沒有符合融合配方的要素！');
   };
 
   const maxSlots = 5;
@@ -169,7 +169,7 @@ export const BellyScreen: React.FC<BellyScreenProps> = ({
         <div className="flex items-center gap-2">
           <div className="w-3 h-3 rounded-full bg-pink-500 animate-pulse" />
           <h3 className="font-bold text-sm sm:text-base text-pink-300 tracking-wide flex items-center gap-1.5">
-            波波的胃袋空間 (DS 下螢幕)
+            刺刺的吸塵背包
           </h3>
           <span className="text-xs text-slate-400">
             {bubbles.length}/{maxSlots} 氣泡
@@ -182,7 +182,7 @@ export const BellyScreen: React.FC<BellyScreenProps> = ({
             <button
               onClick={() => {
                 if (bubbles.length >= maxSlots) {
-                  showToast('胃袋氣泡已滿，無法再收納能力！');
+                  showToast('背包氣泡已滿，無法再收納能力！');
                   return;
                 }
                 sound.playSwallow();
@@ -190,7 +190,7 @@ export const BellyScreen: React.FC<BellyScreenProps> = ({
                 showToast(`已將當前能力收存為氣泡！`);
               }}
               className="px-2.5 py-1 text-xs font-semibold bg-emerald-700/80 hover:bg-emerald-600 text-white rounded-lg border border-emerald-500/40 transition-colors flex items-center gap-1 active:scale-95 shadow-sm"
-              title="將頭頂戴著的能力卸下，裝進肚子氣泡裡"
+              title="將目前的能力卸下，裝進背包氣泡裡"
             >
               <PackageOpen className="w-3.5 h-3.5" />
               收納能力 (C)
@@ -221,7 +221,7 @@ export const BellyScreen: React.FC<BellyScreenProps> = ({
         <div className="mb-3 px-3 py-1.5 bg-rose-950/80 border border-rose-500/50 rounded-lg flex items-center justify-between text-xs text-rose-200 animate-pulse">
           <div className="flex items-center gap-1.5 font-bold">
             <ShieldAlert className="w-4 h-4 text-rose-400" />
-            【怪盜松鼠旅團正在搶奪秘寶！】
+            【浣熊盜賊團正在搶奪秘寶！】
           </div>
           <span className="text-[11px] text-rose-300">擊退盜賊，保護黃金寶箱！</span>
         </div>
@@ -327,7 +327,7 @@ export const BellyScreen: React.FC<BellyScreenProps> = ({
           <div className="flex items-center justify-between mb-2">
             <h4 className="font-bold text-amber-300 flex items-center gap-1.5">
               <Sparkles className="w-4 h-4 text-amber-400" />
-              【多洛奇團】胃袋合成秘方全典 (Fusion Recipes)
+              【浣熊盜賊團】背包合成秘方全典 (Fusion Recipes)
             </h4>
             <button
               onClick={() => setShowRecipes(false)}
@@ -379,7 +379,7 @@ export const BellyScreen: React.FC<BellyScreenProps> = ({
 
             <div className="p-2 rounded bg-slate-900 border border-slate-800">
               <div className="font-bold text-rose-400 flex items-center gap-1">
-                <Utensils className="w-3.5 h-3.5" /> 全滿番茄 (Maxim Tomato)
+                <Utensils className="w-3.5 h-3.5" /> 蜂蜜梨 (Honey Pear)
               </div>
               <div className="text-[11px] text-slate-400 mt-0.5">🍒 櫻桃/蛋糕 + 🍒 任何美食</div>
               <div className="text-[10px] text-slate-500">雙重美味融合，恢復 100% 全部生命值！</div>

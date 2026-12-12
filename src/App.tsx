@@ -21,7 +21,6 @@ import { CollectionModal } from './components/CollectionModal';
 import { HelpModal } from './components/HelpModal';
 import { RotateCcw, ArrowRight } from 'lucide-react';
 
-import TITLE_BANNER_URL from './assets/images/game_title_banner_1790440015536.jpg';
 import CAKE_TREASURE_URL from './assets/images/game_cake_treasure_1790440028699.jpg';
 import STAGE_BG_URL from './assets/images/game_bg_green_hills_1790440039874.jpg';
 
@@ -296,7 +295,7 @@ export default function App() {
             onStart={() => setCurrentView('STAGE_SELECT')}
             onOpenTreasury={() => setShowTreasury(true)}
             onOpenHelp={() => setShowHelp(true)}
-            bannerImageUrl={TITLE_BANNER_URL}
+            bannerImageUrl={STAGE_BG_URL}
           />
         )}
 
@@ -317,11 +316,11 @@ export default function App() {
                 {stageData.config.title} · {stageData.config.subtitle}
               </span>
               <span>
-                操作：WASD 移動/飄浮 | J 吸入/攻擊 | S 吞入肚子 | E 自動融合 | C 收存能力
+                操作：WASD 移動/飄浮 | J 吸入/攻擊 | S 收進背包 | E 自動融合 | C 收存能力
               </span>
             </div>
 
-            {/* DS Dual Screen Console Mockup */}
+            {/* Dual-screen console mockup */}
             <div className="w-full bg-slate-800 rounded-3xl p-2.5 sm:p-4 shadow-2xl border-4 border-slate-700/80">
               {/* TOP SCREEN: Action Canvas */}
               <ActionCanvas
@@ -336,7 +335,7 @@ export default function App() {
                 bgImageUrl={stageData.config.theme === 'meadow' ? STAGE_BG_URL : undefined}
               />
 
-              {/* DS Hinge / Bezel separator */}
+              {/* Hinge / bezel separator */}
               <div className="h-4 bg-gradient-to-b from-slate-900 to-slate-800 flex items-center justify-center gap-2 border-y border-slate-700/60 my-0.5">
                 <div className="w-12 h-1 bg-slate-600 rounded-full" />
                 <div className="w-2 h-2 rounded-full bg-slate-600" />
@@ -374,9 +373,9 @@ export default function App() {
               <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
                 <div className="bg-slate-900 border-2 border-rose-600/70 p-6 rounded-3xl max-w-sm w-full text-center shadow-2xl">
                   <div className="text-4xl mb-2">💫</div>
-                  <h3 className="text-2xl font-black text-rose-400 mb-1">波波力竭倒下了！</h3>
+                  <h3 className="text-2xl font-black text-rose-400 mb-1">刺刺力竭倒下了！</h3>
                   <p className="text-xs text-slate-300 mb-6">
-                    被怪盜團或關卡陷阱擊倒了。別氣餒，喝口茶重新出發！
+                    被盜賊團或關卡陷阱擊倒了。別氣餒，喝口茶重新出發！
                   </p>
                   <div className="flex items-center gap-3">
                     <button
