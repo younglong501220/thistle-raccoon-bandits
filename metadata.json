@@ -1,6 +1,0 @@
-{
-  "name": "刺刺騎士：浣熊盜賊團 (Thistle & the Raccoon Bandits)",
-  "description": "原創 2D 動作冒險：刺蝟騎士刺刺用吸塵背包收集物品、合成能力（烈焰劍、寒冰劍、雷霆劍），並從浣熊盜賊團手中搶回寶箱。",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
